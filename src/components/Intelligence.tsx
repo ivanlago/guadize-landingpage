@@ -9,8 +9,8 @@ export default function Intelligence() {
     {
       image: "/image1.png",
       imageMobile: "/image-1.png",
-      subtitle: "Fácil de usar",
-      text: "Referência em gestão de riscos para shoppings, unindo estratégia e tecnologia. Resultados reais:",
+      subtitle: "Alertas em Tempo Real",
+      text: "Seja notificado instantaneamente no seu smartphone assim que o sistema identificar uma presença humana.",
     },
     {
       image: "/image2.png",

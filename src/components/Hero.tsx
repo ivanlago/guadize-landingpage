@@ -11,12 +11,30 @@ export default function Hero() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="relative flex flex-col items-start pt-33 pb-15 px-4 md:pl-[130px] md:pr-[60px] w-full h-[calc(100vh)] md:min-h-screen"
+      className="relative flex flex-col items-start pt-33 pb-15 px-4 md:pl-[130px] md:pr-[60px] w-full h-[calc(100vh-160px)] md:h-[calc(100vh)] md:min-h-screen"
       style={{
         background:
           "linear-gradient(to right, rgba(0, 112, 225, 0.20) 0%, rgba(0, 112, 225, 0.00) 100%)",
       }}
     >
+      {/* Logo - Visível apenas em mobile */}
+      <Link
+        href="/"
+        className="md:hidden absolute left-4 cursor-pointer z-50"
+        style={{
+          top: "200px",
+          transform: "translateY(-50%)",
+        }}
+      >
+        <Image
+          src="/logo1.svg"
+          alt="Guardize Logo"
+          width={85}
+          height={93}
+          priority
+          className="w-[70.4px] h-auto"
+        />
+      </Link>
       {/* Título */}
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
@@ -66,8 +84,10 @@ export default function Hero() {
       </motion.p>
 
       {/* Botão Simular Plano */}
-      <Link
-        href="#simular"
+      <a
+        href="https://api.whatsapp.com/send/?phone=5511936184301&text=Quero%20saber%20mais%20sobre%20monitoramento%20inteligente%20com%20o%20Guardize%21"
+        target="_blank"
+        rel="noopener noreferrer"
         className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-sm md:text-base group"
         style={{
           color: "#091213",
@@ -85,7 +105,7 @@ export default function Hero() {
         <span className="transition-all duration-300 group-hover:text-[#0070E1] group-hover:scale-105 inline-block">
           Simular Plano
         </span>
-      </Link>
+      </a>
     </motion.section>
   );
 }

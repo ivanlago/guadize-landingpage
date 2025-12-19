@@ -105,8 +105,10 @@ export default function Subscription() {
             "linear-gradient(to bottom, rgba(0, 112, 225, 0.00) 0%, rgba(0, 112, 225, 0.10) 100%)",
         }}
       >
-        <Link
-          href="#simular"
+        <a
+          href="https://api.whatsapp.com/send/?phone=5511936184301&text=Quero%20saber%20mais%20sobre%20monitoramento%20inteligente%20com%20o%20Guardize%21"
+          target="_blank"
+          rel="noopener noreferrer"
           className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-black group"
           style={{ marginTop: "20px" }}
         >
@@ -122,7 +124,7 @@ export default function Subscription() {
           <span className="transition-all duration-300 group-hover:text-[#0070E1] group-hover:scale-105 inline-block">
             Simular Plano
           </span>
-        </Link>
+        </a>
       </div>
     </motion.section>
   );

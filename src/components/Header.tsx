@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -11,6 +11,7 @@ export default function Header() {
     position: "absolute" | "fixed";
   }>({ top: 200, position: "absolute" });
   const [hasScrolled, setHasScrolled] = useState(false);
+  const logoRef = useRef<HTMLAnchorElement>(null);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -22,10 +23,11 @@ export default function Header() {
       const headerTop = 40; // Posição fixa do Header
       const navHeight = 75; // Altura da Nav em desktop
       const navCenter = headerTop + navHeight / 2; // Centro vertical da Nav (77.5px)
-      const minLogoTop = 200; // Distância mínima da logo ao topo
+      const minLogoTop = 200; // Distância mínima da logo ao topo (offsetTop inicial)
 
-      // Detecta movimento de scroll - muda para logo2 quando scroll > 0, volta para logo1 quando scroll = 0
-      if (scrollY > 0) {
+      // Detecta movimento de scroll baseado no offsetTop inicial da logo
+      // Como a logo começa a 200px do topo (minLogoTop), usamos esse valor como referência
+      if (scrollY > minLogoTop) {
         setHasScrolled(true);
       } else {
         setHasScrolled(false);
@@ -60,8 +62,9 @@ export default function Header() {
     <>
       {/* Logo - Posicionada à esquerda, 130px da margem */}
       <Link
+        ref={logoRef}
         href="/"
-        className="left-4 md:left-[130px] cursor-pointer z-50"
+        className="hidden md:block left-4 md:left-[130px] cursor-pointer z-50"
         style={{
           position: logoPosition.position,
           top: `${logoPosition.top}px`,

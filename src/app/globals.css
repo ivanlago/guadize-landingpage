@@ -13,12 +13,13 @@
   --font-family-termina: var(--font-termina), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Dark theme desabilitado */
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
+} */
 
 html {
   scroll-behavior: smooth;
@@ -32,5 +33,6 @@ body {
 
 /* Hover effect for SVG arrows in Simular Plano buttons */
 .group:hover .group-hover-svg-blue {
-  filter: brightness(0) saturate(100%) invert(27%) sepia(96%) saturate(1789%) hue-rotate(197deg) brightness(98%) contrast(101%);
+  filter: brightness(0) saturate(100%) invert(27%) sepia(96%) saturate(1789%)
+    hue-rotate(197deg) brightness(98%) contrast(101%);
 }

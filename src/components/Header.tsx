@@ -28,6 +28,7 @@ export default function Header() {
           borderRadius: "50px",
           border: "0.5px solid rgba(0, 0, 0, 0.05)",
           background: "rgba(0, 112, 225, 0.01)",
+          boxShadow: "0 4px 4px 0 rgba(0, 0, 0, 0.25)",
         }}
       >
         {/* Menu Desktop - Visível apenas em telas maiores */}

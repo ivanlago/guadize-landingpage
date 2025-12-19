@@ -17,26 +17,12 @@ export default function Hero() {
           "linear-gradient(to right, rgba(0, 112, 225, 0.20) 0%, rgba(0, 112, 225, 0.00) 100%)",
       }}
     >
-      {/* Logo */}
-      <div className="mb-6 md:mb-8">
-        <Link href="/">
-          <Image
-            src="/logo1.svg"
-            alt="Guardize Logo"
-            width={85}
-            height={93}
-            priority
-            className="w-16 h-auto md:w-[85px]"
-          />
-        </Link>
-      </div>
-
       {/* Título */}
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.1 }}
-        className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight"
+        className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mt-33"
         style={{
           color: "#091213",
           maxWidth: "100%",

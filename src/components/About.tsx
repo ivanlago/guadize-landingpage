@@ -34,21 +34,6 @@ export default function About() {
           "linear-gradient(to right, rgba(0, 112, 225, 0.20) 0%, rgba(0, 112, 225, 0.00) 100%)",
       }}
     >
-      {/* Logo */}
-      <Link
-        href="/"
-        className="absolute left-4 md:left-[130px] cursor-pointer inline-block"
-        style={{ top: "40px", zIndex: 10 }}
-      >
-        <Image
-          src="/logo2.png"
-          alt="Guardize Logo"
-          width={85}
-          height={93}
-          priority
-        />
-      </Link>
-
       {/* Conteúdo Principal */}
       <div className="relative flex flex-col md:flex-row items-start justify-between pl-4 md:pl-[130px] pr-4 md:pr-[60px]">
         {/* Título e Texto */}

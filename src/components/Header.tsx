@@ -88,9 +88,11 @@ export default function Header() {
           className="flex items-center justify-center gap-12 relative md:px-[60px] md:py-7 p-0 w-[72px] md:w-[839px] h-[72px] md:h-[75px]"
           style={{
             borderRadius: "50px",
-            border: "0.5px solid rgba(0, 0, 0, 0.05)",
-            background: "rgba(0, 112, 225, 0.01)",
-            boxShadow: "0 4px 4px 0 rgba(0, 0, 0, 0.25)",
+            border: "1px solid rgba(255, 255, 255, 0.18)",
+            background: "rgba(255, 255, 255, 0.25)",
+            backdropFilter: "blur(10px)",
+            WebkitBackdropFilter: "blur(10px)",
+            boxShadow: "0 8px 32px 0 rgba(31, 38, 135, 0.37)",
           }}
         >
           {/* Menu Desktop - Visível apenas em telas maiores */}

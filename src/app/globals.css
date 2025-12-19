@@ -10,7 +10,12 @@
   --color-foreground: var(--foreground);
   --font-family-inter: var(--font-inter), sans-serif;
   --font-family-instrument-sans: var(--font-instrument-sans), sans-serif;
-  --font-family-termina: var(--font-termina), sans-serif;
+  --font-family-termina: termina, var(--font-inter), sans-serif;
+}
+
+/* Classe font-termina para usar com Tailwind */
+.font-termina {
+  font-family: termina, var(--font-inter), sans-serif;
 }
 
 /* Dark theme desabilitado */

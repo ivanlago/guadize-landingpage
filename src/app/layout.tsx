@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Sans } from "next/font/google";
-import localFont from "next/font/local";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,19 +12,6 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
   subsets: ["latin"],
   display: "swap",
-});
-
-const termina = localFont({
-  src: [
-    {
-      path: "./fonts/Termina-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  variable: "--font-termina",
-  display: "swap",
-  fallback: ["Arial", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -42,8 +28,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
+      <head>
+        <link rel="stylesheet" href="https://use.typekit.net/pql3hii.css" />
+      </head>
       <body
-        className={`${inter.variable} ${instrumentSans.variable} ${termina.variable} antialiased`}
+        className={`${inter.variable} ${instrumentSans.variable} antialiased`}
       >
         {children}
       </body>

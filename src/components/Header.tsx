@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -32,13 +33,16 @@ export default function Header() {
         {/* Menu Desktop - Visível apenas em telas maiores */}
         <div className="hidden md:flex items-center gap-12">
           {menuLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
-              className="font-termina font-normal text-black hover:opacity-80 transition-opacity"
+              className="font-termina font-normal text-black transition-all duration-300 relative group"
             >
-              {link.label}
-            </a>
+              <span className="relative inline-block group-hover:text-[#0070E1] transition-all duration-300">
+                {link.label}
+                <span className="absolute left-0 w-0 h-0.5 bg-[#0070E1] transition-all duration-300 group-hover:w-full" style={{ bottom: "-2px" }}></span>
+              </span>
+            </Link>
           ))}
         </div>
 
@@ -86,14 +90,17 @@ export default function Header() {
             }}
           >
             {menuLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="font-termina font-normal text-black hover:opacity-80 transition-opacity text-center py-2"
+                className="font-termina font-normal text-black transition-all duration-300 relative group text-center py-2"
               >
-                {link.label}
-              </a>
+                <span className="relative inline-block group-hover:text-[#0070E1] transition-all duration-300">
+                  {link.label}
+                  <span className="absolute left-0 w-0 h-0.5 bg-[#0070E1] transition-all duration-300 group-hover:w-full" style={{ bottom: "-2px" }}></span>
+                </span>
+              </Link>
             ))}
           </div>
         )}

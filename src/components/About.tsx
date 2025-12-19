@@ -1,4 +1,8 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
 
 export default function About() {
   const plans = [
@@ -17,8 +21,12 @@ export default function About() {
   ];
 
   return (
-    <section
+    <motion.section
       id="quem-somos"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.6 }}
       className="relative w-full"
       style={{
         height: "calc(100vh + 190px)",
@@ -27,7 +35,11 @@ export default function About() {
       }}
     >
       {/* Logo */}
-      <div className="absolute left-4 md:left-[130px]" style={{ top: "40px" }}>
+      <Link
+        href="/"
+        className="absolute left-4 md:left-[130px] cursor-pointer inline-block"
+        style={{ top: "40px", zIndex: 10 }}
+      >
         <Image
           src="/logo2.png"
           alt="Guardize Logo"
@@ -35,20 +47,32 @@ export default function About() {
           height={93}
           priority
         />
-      </div>
+      </Link>
 
       {/* Conteúdo Principal */}
       <div className="relative flex flex-col md:flex-row items-start justify-between pl-4 md:pl-[130px] pr-4 md:pr-[60px]">
         {/* Título e Texto */}
         <div className="flex flex-col w-full md:w-auto mt-[180px] max-w-[200px] md:max-w-[320px]">
-          <h2 className="font-termina font-bold text-[#091213] text-3xl sm:text-3xl md:text-4xl lg:text-5xl mb-4">
+          <motion.h2
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="font-termina font-bold text-[#091213] text-3xl sm:text-3xl md:text-4xl lg:text-5xl mb-4"
+          >
             Tecnologia de ponta simplificada para sua segurança
-          </h2>
-          <p className="font-inter text-[#091213] text-base sm:text-sm md:text-xl leading-relaxed">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="font-inter text-[#091213] text-base sm:text-sm md:text-xl leading-relaxed"
+          >
             Somos especialistas em unir inteligência artificial e vigilância.
             Nossa missão é transformar dados complexos em proteção ativa,
             entregando uma plataforma robusta, porém simples de operar
-          </p>
+          </motion.p>
         </div>
 
         {/* Imagem */}
@@ -72,18 +96,22 @@ export default function About() {
           borderBottom: "1px solid rgba(0, 112, 225, 0.40)",
         }}
       >
-        {plans.map((plan) => (
-          <div
+        {plans.map((plan, index) => (
+          <motion.div
             key={plan.subtitle}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
             className="flex flex-col items-start text-left"
           >
             <h3 className="font-termina font-bold text-[#091213] text-md mb-2">
               {plan.subtitle}
             </h3>
             <p className="font-inter text-[#091213] text-sm">{plan.text}</p>
-          </div>
+          </motion.div>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 }

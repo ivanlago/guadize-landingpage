@@ -1,9 +1,17 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section
-      className="relative flex flex-col items-start pt-33 pb-15 px-4 md:pl-[130px] md:pr-[60px] w-full min-h-screen"
+    <motion.section
+      id="hero"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      className="relative flex flex-col items-start pt-33 pb-15 px-4 md:pl-[130px] md:pr-[60px] w-full h-[calc(100vh-160px)] md:min-h-screen"
       style={{
         background:
           "linear-gradient(to right, rgba(0, 112, 225, 0.20) 0%, rgba(0, 112, 225, 0.00) 100%)",
@@ -11,18 +19,23 @@ export default function Hero() {
     >
       {/* Logo */}
       <div className="mb-6 md:mb-8">
-        <Image
-          src="/logo guardize.svg"
-          alt="Guardize Logo"
-          width={85}
-          height={93}
-          priority
-          className="w-16 h-auto md:w-[85px]"
-        />
+        <Link href="/">
+          <Image
+            src="/logo1.svg"
+            alt="Guardize Logo"
+            width={85}
+            height={93}
+            priority
+            className="w-16 h-auto md:w-[85px]"
+          />
+        </Link>
       </div>
 
       {/* Título */}
-      <h1
+      <motion.h1
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.1 }}
         className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight"
         style={{
           color: "#091213",
@@ -30,8 +43,11 @@ export default function Hero() {
         }}
       >
         Segurança 24h
-      </h1>
-      <h1
+      </motion.h1>
+      <motion.h1
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
         className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight"
         style={{
           color: "#091213",
@@ -39,8 +55,11 @@ export default function Hero() {
         }}
       >
         com a precisão do
-      </h1>
-      <h1
+      </motion.h1>
+      <motion.h1
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.3 }}
         className="font-termina font-bold text-left mb-2 md:mb-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight"
         style={{
           color: "#091213",
@@ -48,15 +67,20 @@ export default function Hero() {
         }}
       >
         reconhecimento facial.
-      </h1>
+      </motion.h1>
 
       {/* Texto */}
-      <p className="font-inter text-left mb-6 md:mb-8 text-[#737373] text-base sm:text-lg md:text-xl lg:text-2xl mt-4 md:mt-0">
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.4 }}
+        className="font-inter text-left mb-6 md:mb-8 text-[#737373] text-base sm:text-lg md:text-xl lg:text-2xl mt-4 md:mt-0"
+      >
         Identifica, monitora e alerta sua equipe.
-      </p>
+      </motion.p>
 
       {/* Botão Simular Plano */}
-      <a
+      <Link
         href="#simular"
         className="flex items-center gap-2 font-instrument-sans cursor-pointer hover:opacity-80 transition-opacity text-sm md:text-base"
         style={{
@@ -71,7 +95,7 @@ export default function Hero() {
           className="w-5 h-5 md:w-6 md:h-6"
         />
         <span>Simular Plano</span>
-      </a>
-    </section>
+      </Link>
+    </motion.section>
   );
 }

@@ -29,7 +29,7 @@ export default function About() {
       transition={{ duration: 0.6 }}
       className="relative w-full"
       style={{
-        height: "calc(100vh + 190px)",
+        height: "calc(100vh + 230px)",
         background:
           "linear-gradient(to right, rgba(0, 112, 225, 0.20) 0%, rgba(0, 112, 225, 0.00) 100%)",
       }}
@@ -78,7 +78,7 @@ export default function About() {
         {/* Imagem */}
         <div className="w-full md:w-auto mt-8 md:mt-[180px] md:mr-[100px]">
           <Image
-            src="/dispositivos.png"
+            src="/aparelhos.png"
             alt="Dispositivos"
             width={800}
             height={500}
@@ -105,7 +105,7 @@ export default function About() {
             transition={{ duration: 0.5, delay: index * 0.1 }}
             className="flex flex-col items-start text-left"
           >
-            <h3 className="font-termina font-bold text-[#091213] text-md mb-2">
+            <h3 className="font-termina font-bold text-[#091213] text-sm md:text-md mb-2">
               {plan.subtitle}
             </h3>
             <p className="font-inter text-[#091213] text-xs md:text-sm">

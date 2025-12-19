@@ -31,7 +31,7 @@ export default function Subscription() {
     >
       {/* Div Superior */}
       <div
-        className="relative flex items-center justify-center h-[100px] md:h-[150px]"
+        className="relative flex items-center justify-center h-[120px] md:h-[150px]"
         style={{
           background:
             "linear-gradient(to bottom, rgba(0, 112, 225, 0.10) 0%, rgba(0, 112, 225, 0.00) 100%)",

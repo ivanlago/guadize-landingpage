@@ -15,7 +15,7 @@ const instrumentSans = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Guardize",
+  title: "Guardize – Monitoramento Inteligente",
   description: "Landing Page Guardize",
   manifest: "/manifest.json",
   themeColor: "#0070E1",

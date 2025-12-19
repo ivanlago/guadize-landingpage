@@ -10,7 +10,7 @@ export default function Header() {
     top: number;
     position: "absolute" | "fixed";
   }>({ top: 200, position: "absolute" });
-  const [isOverHero, setIsOverHero] = useState(true);
+  const [hasScrolled, setHasScrolled] = useState(false);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -24,13 +24,11 @@ export default function Header() {
       const navCenter = headerTop + navHeight / 2; // Centro vertical da Nav (77.5px)
       const minLogoTop = 200; // Distância mínima da logo ao topo
 
-      // Verifica se estamos sobre a section Hero
-      const heroSection = document.getElementById("hero");
-      if (heroSection) {
-        const heroRect = heroSection.getBoundingClientRect();
-        const heroBottom = heroRect.bottom;
-        // Se a parte inferior da Hero está abaixo do topo da página, estamos sobre ela
-        setIsOverHero(heroBottom > 0);
+      // Detecta movimento de scroll - muda para logo2 quando scroll > 0, volta para logo1 quando scroll = 0
+      if (scrollY > 0) {
+        setHasScrolled(true);
+      } else {
+        setHasScrolled(false);
       }
 
       // Posição da logo em relação ao viewport quando ela está em absolute
@@ -71,7 +69,7 @@ export default function Header() {
         }}
       >
         <Image
-          src={isOverHero ? "/logo1.svg" : "/logo2.png"}
+          src={!hasScrolled ? "/logo1.svg" : "/logo2.png"}
           alt="Guardize Logo"
           width={85}
           height={93}
@@ -144,40 +142,42 @@ export default function Header() {
               style={{ width: "24px" }}
             />
           </button>
-
-          {/* Menu Mobile Dropdown */}
-          {isMenuOpen && (
-            <div
-              className="md:hidden absolute top-full right-0 mt-2 flex flex-col gap-4"
-              style={{
-                width: "250px",
-                minWidth: "250px",
-                borderRadius: "20px",
-                border: "0.5px solid rgba(0, 0, 0, 0.05)",
-                background:
-                  "linear-gradient(0deg, rgba(0, 112, 225, 0.10) 0%, rgba(255, 255, 255, 0.00) 114.31%)",
-                padding: "20px",
-              }}
-            >
-              {menuLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="font-termina font-normal text-black transition-all duration-300 relative group text-center py-2"
-                >
-                  <span className="relative inline-block group-hover:text-[#0070E1] transition-all duration-300">
-                    {link.label}
-                    <span
-                      className="absolute left-0 w-0 h-0.5 bg-[#0070E1] transition-all duration-300 group-hover:w-full"
-                      style={{ bottom: "-2px" }}
-                    ></span>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          )}
         </nav>
+
+        {/* Menu Mobile Dropdown - Fora do nav para backdrop-filter funcionar */}
+        {isMenuOpen && (
+          <div
+            className="md:hidden fixed top-[152px] right-4 flex flex-col gap-4 z-50"
+            style={{
+              borderRadius: "20px",
+              border: "1px solid rgba(255, 255, 255, 0.18)",
+              background: "rgba(255, 255, 255, 0.25)",
+              backdropFilter: "blur(10px)",
+              WebkitBackdropFilter: "blur(10px)",
+              boxShadow: "0 8px 32px 0 rgba(31, 38, 135, 0.37)",
+              width: "250px",
+              minWidth: "250px",
+              padding: "20px",
+            }}
+          >
+            {menuLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsMenuOpen(false)}
+                className="font-termina font-normal text-black transition-all duration-300 relative group text-center py-2"
+              >
+                <span className="relative inline-block group-hover:text-[#0070E1] transition-all duration-300">
+                  {link.label}
+                  <span
+                    className="absolute left-0 w-0 h-0.5 bg-[#0070E1] transition-all duration-300 group-hover:w-full"
+                    style={{ bottom: "-2px" }}
+                  ></span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
       </header>
     </>
   );

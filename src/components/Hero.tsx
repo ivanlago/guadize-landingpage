@@ -11,7 +11,7 @@ export default function Hero() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="relative flex flex-col items-start pt-33 pb-15 px-4 md:pl-[130px] md:pr-[60px] w-full h-[calc(100vh-160px)] md:min-h-screen"
+      className="relative flex flex-col items-start pt-33 pb-15 px-4 md:pl-[130px] md:pr-[60px] w-full h-[calc(100vh)] md:min-h-screen"
       style={{
         background:
           "linear-gradient(to right, rgba(0, 112, 225, 0.20) 0%, rgba(0, 112, 225, 0.00) 100%)",

@@ -32,11 +32,11 @@ export default function Footer() {
         </div>
 
         {/* Segunda Coluna - Centralizada */}
-        <div className="flex flex-col items-start gap-3 text-white w-full md:w-auto md:absolute md:left-1/2 md:-translate-x-1/2 mb-[300px] md:mb-0">
-          <h3 className="font-termina font-bold text-lg md:text-xl uppercase">
+        <div className="flex flex-col items-start gap-1 text-white w-full md:w-auto md:absolute md:left-1/2 md:-translate-x-1/2 mb-[300px] md:mb-0">
+          <h3 className="font-termina font-bold text-lg md:text-xl uppercase mb-3">
             DÚVIDAS?
           </h3>
-          <p className="font-inter text-sm md:text-base">
+          <p className="font-inter text-sm md:text-base mb-3">
             Entre em contato conosco
           </p>
           <a

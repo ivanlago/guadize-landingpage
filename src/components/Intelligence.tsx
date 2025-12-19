@@ -1,27 +1,45 @@
+"use client";
+
 import Image from "next/image";
+import { useState, useEffect } from "react";
 
 export default function Intelligence() {
   const items = [
     {
       image: "/image1.png",
+      imageMobile: "/image-1.png",
       subtitle: "Fácil de usar",
       text: "Referência em gestão de riscos para shoppings, unindo estratégia e tecnologia. Resultados reais:",
     },
     {
       image: "/image2.png",
+      imageMobile: "/image-2.png",
       subtitle: "Em qualquer lugar",
-      text: "Interface limpa desenhada desenhada para agilizar a rotina. Sem manuais complexos: você aprende a usar em minutos.",
+      text: "Interface limpa desenhada para agilizar a rotina. Sem manuais complexos: você aprende a usar em minutos.",
     },
     {
       image: "/image3.png",
+      imageMobile: "/image-3.png",
       subtitle: "Com inteligência artificial",
       text: "Algoritmos avançados que detectam rostos e analisam riscos automaticamente, sem falhas humanas",
     },
   ];
 
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Carousel automático
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % 3);
+    }, 5000); // Muda a cada 5 segundos
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section id="inteligencia" className="w-full my-0">
-      <div className="flex flex-col gap-4">
+      {/* Desktop Layout */}
+      <div className="hidden md:flex flex-col gap-4">
         {items.map((item, index) => (
           <div
             key={item.subtitle}
@@ -82,6 +100,105 @@ export default function Intelligence() {
             />
           </div>
         ))}
+      </div>
+
+      {/* Mobile Carousel */}
+      <div className="md:hidden relative">
+        <div className="relative w-full overflow-hidden">
+          <div
+            className="flex transition-transform duration-500 ease-in-out"
+            style={{
+              transform: `translateX(-${currentSlide * 100}%)`,
+            }}
+          >
+            {items.map((item, index) => (
+              <div
+                key={`mobile-${item.subtitle}`}
+                className="relative flex items-center justify-start w-full shrink-0"
+                style={{
+                  minHeight: "auto",
+                }}
+              >
+                <div className="relative w-full">
+                  <Image
+                    src={item.imageMobile}
+                    alt={item.subtitle}
+                    width={800}
+                    height={600}
+                    className="w-full h-auto object-cover"
+                  />
+
+                  {/* Imagem opacidade.png sobreposta na segunda e terceira div */}
+                  {(index === 1 || index === 2) && (
+                    <div className="absolute inset-0">
+                      <Image
+                        src="/opacidade.png"
+                        alt="Opacidade"
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
+
+                  {/* Linha superior */}
+                  <div
+                    className="absolute left-0 right-0"
+                    style={{
+                      top: "55px",
+                      height: "1px",
+                      background:
+                        "linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 0) 100%)",
+                      pointerEvents: "none",
+                      zIndex: 1,
+                    }}
+                  />
+
+                  {/* Conteúdo */}
+                  <div className="absolute bottom-0 left-0 right-0 flex flex-col justify-center pl-4 w-full pr-4 pb-8 z-10">
+                    <h2 className="font-termina font-normal text-white text-xl mb-2">
+                      {item.subtitle}
+                    </h2>
+                    <p className="font-inter text-white text-sm leading-relaxed">
+                      {item.text}
+                    </p>
+                  </div>
+
+                  {/* Linha inferior */}
+                  <div
+                    className="absolute left-0 right-0"
+                    style={{
+                      bottom: "55px",
+                      height: "1px",
+                      background:
+                        "linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 0) 100%)",
+                      pointerEvents: "none",
+                      zIndex: 1,
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Marcadores (dots) */}
+        <div className="flex justify-center gap-2 mt-4 pb-4">
+          {items.map((item, index) => (
+            <button
+              key={`dot-${item.subtitle}`}
+              type="button"
+              onClick={() => setCurrentSlide(index)}
+              className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                currentSlide === index ? "w-8" : ""
+              }`}
+              style={{
+                backgroundColor: currentSlide === index ? "#D9D9D9" : "#D9D9D9",
+                opacity: currentSlide === index ? 1 : 0.5,
+              }}
+              aria-label={`Ir para slide ${index + 1}`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -63,7 +63,7 @@ export default function About() {
         {/* Imagem */}
         <div className="w-full md:w-auto mt-8 md:mt-[180px] md:mr-[100px]">
           <Image
-            src="/aparelhos.png"
+            src="/dispositivos.png"
             alt="Dispositivos"
             width={800}
             height={500}

@@ -107,11 +107,21 @@ export default function Subscription() {
       >
         <Link
           href="#simular"
-          className="flex items-center gap-2 font-instrument-sans cursor-pointer hover:opacity-80 transition-opacity text-black"
+          className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-black group"
           style={{ marginTop: "20px" }}
         >
-          <Image src="/seta.png" alt="Seta" width={24} height={24} />
-          <span>Simular Plano</span>
+          <span className="transition-transform duration-300 group-hover:scale-105 inline-block">
+            <Image
+              src="/seta.svg"
+              alt="Seta"
+              width={24}
+              height={24}
+              className="group-hover-svg-blue transition-all duration-300"
+            />
+          </span>
+          <span className="transition-all duration-300 group-hover:text-[#0070E1] group-hover:scale-105 inline-block">
+            Simular Plano
+          </span>
         </Link>
       </div>
     </motion.section>

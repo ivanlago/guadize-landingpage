@@ -82,19 +82,23 @@ export default function Hero() {
       {/* Botão Simular Plano */}
       <Link
         href="#simular"
-        className="flex items-center gap-2 font-instrument-sans cursor-pointer hover:opacity-80 transition-opacity text-sm md:text-base"
+        className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-sm md:text-base group"
         style={{
           color: "#091213",
         }}
       >
-        <Image
-          src="/seta.svg"
-          alt="Seta"
-          width={24}
-          height={24}
-          className="w-5 h-5 md:w-6 md:h-6"
-        />
-        <span>Simular Plano</span>
+        <span className="transition-transform duration-300 group-hover:scale-105 inline-block">
+          <Image
+            src="/seta.svg"
+            alt="Seta"
+            width={24}
+            height={24}
+            className="w-5 h-5 md:w-6 md:h-6 transition-all duration-300 group-hover-svg-blue"
+          />
+        </span>
+        <span className="transition-all duration-300 group-hover:text-[#0070E1] group-hover:scale-105 inline-block">
+          Simular Plano
+        </span>
       </Link>
     </motion.section>
   );

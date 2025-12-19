@@ -29,3 +29,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter), sans-serif;
 }
+
+/* Hover effect for SVG arrows in Simular Plano buttons */
+.group:hover .group-hover-svg-blue {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(96%) saturate(1789%) hue-rotate(197deg) brightness(98%) contrast(101%);
+}

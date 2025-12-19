@@ -4,17 +4,17 @@ export default function Footer() {
   return (
     <footer
       id="contato"
-      className="w-full px-4 md:px-8 relative"
+      className="w-full px-4 md:px-8 relative h-auto md:h-[500px]"
       style={{
         backgroundColor: "#0070E1",
         overflow: "visible",
-        height: "500px",
         paddingTop: "62px",
+        paddingBottom: "40px",
       }}
     >
-      <div className="flex flex-col md:flex-row items-start justify-between gap-8 md:gap-12 max-w-7xl mx-auto h-full relative md:pl-[130px]">
+      <div className="flex flex-col md:flex-row items-start justify-between gap-24 md:gap-12 max-w-7xl mx-auto h-full relative px-4 md:pl-[130px] md:pr-8">
         {/* Primeira Coluna */}
-        <div className="flex flex-col items-center md:items-start gap-2">
+        <div className="flex flex-col items-start gap-8 w-full md:w-auto">
           <Image
             src="/logo3.svg"
             alt="Logo Guardize"
@@ -22,17 +22,17 @@ export default function Footer() {
             height={60}
             className="mb-2"
           />
-          <p className="text-white text-xs uppercase font-inter">POWERED BY</p>
+          <p className="text-white text-lg uppercase font-inter">POWERED BY</p>
           <Image
             src="/devialize.svg"
             alt="Devialize Logo"
-            width={100}
-            height={40}
+            width={200}
+            height={80}
           />
         </div>
 
         {/* Segunda Coluna - Centralizada */}
-        <div className="flex flex-col items-start gap-3 text-white absolute left-1/2 -translate-x-1/2">
+        <div className="flex flex-col items-start gap-3 text-white w-full md:w-auto md:absolute md:left-1/2 md:-translate-x-1/2 mb-[300px] md:mb-0">
           <h3 className="font-termina font-bold text-lg md:text-xl uppercase">
             DÚVIDAS?
           </h3>
@@ -99,7 +99,7 @@ export default function Footer() {
 
       {/* Imagem Celular - Fora do flex para não interferir */}
       <div
-        className="hidden md:block absolute"
+        className="absolute"
         style={{
           right: "0",
           bottom: "0",
@@ -111,11 +111,7 @@ export default function Footer() {
           alt="Celular"
           width={300}
           height={600}
-          className="object-contain"
-          style={{
-            height: "550px",
-            width: "auto",
-          }}
+          className="object-contain h-[300px] md:h-[550px] w-auto"
         />
       </div>
     </footer>

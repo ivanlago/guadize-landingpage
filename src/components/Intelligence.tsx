@@ -46,7 +46,7 @@ export default function Intelligence() {
             />
 
             {/* Conteúdo */}
-            <div className="flex flex-col justify-center pl-[130px] w-[370px]">
+            <div className="flex flex-col justify-center pl-4 md:pl-[130px] w-full md:w-[370px] pr-4 md:pr-0">
               <h2 className="font-termina font-normal text-white text-xl mb-2">
                 {item.subtitle}
               </h2>

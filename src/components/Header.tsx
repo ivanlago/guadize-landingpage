@@ -27,7 +27,7 @@ export default function Header() {
         style={{
           borderRadius: "50px",
           border: "0.5px solid rgba(0, 0, 0, 0.05)",
-          background: "linear-gradient(0deg, rgba(0, 112, 225, 0.10) 0%, rgba(255, 255, 255, 0.00) 114.31%)",
+          background: "rgba(0, 112, 225, 0.01)",
         }}
       >
         {/* Menu Desktop - Visível apenas em telas maiores */}
@@ -40,7 +40,10 @@ export default function Header() {
             >
               <span className="relative inline-block group-hover:text-[#0070E1] transition-all duration-300">
                 {link.label}
-                <span className="absolute left-0 w-0 h-0.5 bg-[#0070E1] transition-all duration-300 group-hover:w-full" style={{ bottom: "-2px" }}></span>
+                <span
+                  className="absolute left-0 w-0 h-0.5 bg-[#0070E1] transition-all duration-300 group-hover:w-full"
+                  style={{ bottom: "-2px" }}
+                ></span>
               </span>
             </Link>
           ))}
@@ -48,6 +51,7 @@ export default function Header() {
 
         {/* Botão Hambúrguer - Visível apenas em telas menores */}
         <button
+          type="button"
           onClick={toggleMenu}
           className="md:hidden flex flex-col gap-1.5 justify-center items-center"
           aria-label="Toggle menu"
@@ -85,7 +89,8 @@ export default function Header() {
               minWidth: "250px",
               borderRadius: "20px",
               border: "0.5px solid rgba(0, 0, 0, 0.05)",
-              background: "linear-gradient(0deg, rgba(0, 112, 225, 0.10) 0%, rgba(255, 255, 255, 0.00) 114.31%)",
+              background:
+                "linear-gradient(0deg, rgba(0, 112, 225, 0.10) 0%, rgba(255, 255, 255, 0.00) 114.31%)",
               padding: "20px",
             }}
           >
@@ -98,7 +103,10 @@ export default function Header() {
               >
                 <span className="relative inline-block group-hover:text-[#0070E1] transition-all duration-300">
                   {link.label}
-                  <span className="absolute left-0 w-0 h-0.5 bg-[#0070E1] transition-all duration-300 group-hover:w-full" style={{ bottom: "-2px" }}></span>
+                  <span
+                    className="absolute left-0 w-0 h-0.5 bg-[#0070E1] transition-all duration-300 group-hover:w-full"
+                    style={{ bottom: "-2px" }}
+                  ></span>
                 </span>
               </Link>
             ))}
@@ -108,4 +116,3 @@ export default function Header() {
     </header>
   );
 }
-

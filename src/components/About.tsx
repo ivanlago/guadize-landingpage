@@ -108,7 +108,9 @@ export default function About() {
             <h3 className="font-termina font-bold text-[#091213] text-md mb-2">
               {plan.subtitle}
             </h3>
-            <p className="font-inter text-[#091213] text-sm">{plan.text}</p>
+            <p className="font-inter text-[#091213] text-xs md:text-sm">
+              {plan.text}
+            </p>
           </motion.div>
         ))}
       </div>

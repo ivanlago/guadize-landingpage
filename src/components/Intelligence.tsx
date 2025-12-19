@@ -199,7 +199,7 @@ export default function Intelligence() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5 }}
-                        className="font-termina font-normal text-white text-xl mb-2"
+                        className="font-termina font-normal text-white text-lg md:text-xl mb-2"
                       >
                         {item.subtitle}
                       </motion.h2>
@@ -208,7 +208,7 @@ export default function Intelligence() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.1 }}
-                        className="font-inter text-white text-sm leading-relaxed"
+                        className="font-inter text-white text-xs md:text-sm leading-relaxed"
                       >
                         {item.text}
                       </motion.p>

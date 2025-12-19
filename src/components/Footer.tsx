@@ -136,7 +136,7 @@ export default function Footer() {
         }}
       >
         <Image
-          src="/celular.png"
+          src="/cellphone.png"
           alt="Celular"
           width={300}
           height={600}

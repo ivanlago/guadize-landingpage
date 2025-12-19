@@ -76,7 +76,7 @@ export default function Header() {
           width={85}
           height={93}
           priority
-          className="w-16 h-auto md:w-[85px]"
+          className="w-[70.4px] h-auto md:w-[85px]"
         />
       </Link>
 
@@ -85,7 +85,7 @@ export default function Header() {
         style={{ top: "40px" }}
       >
         <nav
-          className="flex items-center justify-center gap-12 relative md:px-[60px] md:py-7 p-0 w-20 md:w-[839px] h-20 md:h-[75px]"
+          className="flex items-center justify-center gap-12 relative md:px-[60px] md:py-7 p-0 w-[72px] md:w-[839px] h-[72px] md:h-[75px]"
           style={{
             borderRadius: "50px",
             border: "0.5px solid rgba(0, 0, 0, 0.05)",

@@ -31,6 +31,8 @@ const termina = localFont({
 export const metadata: Metadata = {
   title: "Guardize",
   description: "Landing Page Guardize",
+  manifest: "/manifest.json",
+  themeColor: "#0070E1",
 };
 
 export default function RootLayout({

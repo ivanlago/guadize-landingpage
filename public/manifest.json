@@ -1,0 +1,19 @@
+{
+  "name": "Guardize",
+  "short_name": "Guardize",
+  "description": "Segurança 24h com a precisão do reconhecimento facial",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0070E1",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/logo1.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

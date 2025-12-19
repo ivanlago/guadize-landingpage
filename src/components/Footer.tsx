@@ -33,12 +33,19 @@ export default function Footer() {
             />
           </Link>
           <p className="text-white text-lg uppercase font-inter">POWERED BY</p>
-          <Image
-            src="/devialize.svg"
-            alt="Devialize Logo"
-            width={200}
-            height={80}
-          />
+          <a
+            href="https://www.devialize.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:opacity-80 transition-opacity"
+          >
+            <Image
+              src="/devialize.svg"
+              alt="Devialize Logo"
+              width={200}
+              height={80}
+            />
+          </a>
         </div>
 
         {/* Segunda Coluna - Centralizada */}
@@ -77,7 +84,7 @@ export default function Footer() {
           </a>
           <div className="flex items-center gap-4 mt-2">
             <a
-              href="https://x.com"
+              href="https://x.com/devialize"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:opacity-80 transition-opacity"
@@ -90,7 +97,7 @@ export default function Footer() {
               />
             </a>
             <a
-              href="https://instagram.com"
+              href="https://instagram.com/devializebr"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:opacity-80 transition-opacity"
@@ -103,7 +110,7 @@ export default function Footer() {
               />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://linkedin.com/company/devialize"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:opacity-80 transition-opacity"

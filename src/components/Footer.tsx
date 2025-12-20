@@ -20,7 +20,7 @@ export default function Footer() {
         paddingBottom: "40px",
       }}
     >
-      <div className="flex flex-col md:flex-row items-start justify-between gap-24 md:gap-12 max-w-7xl mx-auto h-full relative px-4 md:pl-[130px] md:pr-8">
+      <div className="flex flex-col md:flex-row items-start justify-between gap-24 md:gap-12 max-w-7xl mx-auto h-full relative pl-[130px] md:pl-[130px] pr-4 md:pr-8">
         {/* Primeira Coluna */}
         <div className="flex flex-col items-start gap-8 w-full md:w-auto">
           <Link href="/">
@@ -136,7 +136,7 @@ export default function Footer() {
         }}
       >
         <Image
-          src="/cellphone.png"
+          src="/celular1.png"
           alt="Celular"
           width={300}
           height={600}

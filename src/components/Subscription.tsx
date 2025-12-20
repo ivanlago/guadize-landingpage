@@ -49,8 +49,8 @@ export default function Subscription() {
         </motion.p>
       </div>
 
-      {/* Conteúdo Principal */}
-      <div className="flex flex-col items-center px-4 md:px-8 pt-1 md:pt-4 pb-12 md:pb-[78px]">
+              {/* Conteúdo Principal */}
+              <div className="flex flex-col items-center pl-[130px] md:pl-[130px] pr-4 md:pr-8 pt-1 md:pt-4 pb-12 md:pb-[78px]">
         {/* Título */}
         <motion.h2
           initial={{ opacity: 0, y: 30 }}

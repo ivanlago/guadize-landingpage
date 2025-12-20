@@ -20,7 +20,7 @@ export default function Footer() {
         paddingBottom: "40px",
       }}
     >
-      <div className="flex flex-col md:flex-row items-start justify-between gap-24 md:gap-12 h-full relative px-4 md:px-0">
+      <div className="flex flex-col md:flex-row items-start justify-between gap-24 md:gap-12 h-full relative px-4 md:px-0 md:pr-[400px]">
         {/* Primeira Coluna */}
         <div className="flex flex-col items-start gap-8 w-full md:w-auto md:!ml-[130px]">
           <Link href="/">
@@ -49,7 +49,10 @@ export default function Footer() {
         </div>
 
         {/* Segunda Coluna - Centralizada */}
-        <div className="flex flex-col items-start gap-1 text-white w-full md:w-auto md:absolute md:left-1/2 md:-translate-x-1/2 mb-[300px] md:mb-0">
+        <div
+          className="flex flex-col items-start gap-1 text-white w-full md:w-auto md:absolute md:left-1/2 md:-translate-x-1/2 mb-[300px] md:mb-0 z-20"
+          style={{ maxWidth: "300px" }}
+        >
           <motion.h3
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -132,11 +135,11 @@ export default function Footer() {
         style={{
           right: "0",
           bottom: "0",
-          zIndex: 10,
+          zIndex: 5,
         }}
       >
         <Image
-          src="/celular1.png"
+          src="/celular4.png"
           alt="Celular"
           width={300}
           height={600}

@@ -26,7 +26,7 @@ export default function About() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
-      className="relative w-full md:h-[calc(100vh+230px)] h-[calc(100vh)]"
+      className="relative w-full md:h-[calc(100vh+230px)] h-[calc(100vh+100px)]"
       style={{
         // height: "calc(100vh + 230px)",
         background:
@@ -36,7 +36,7 @@ export default function About() {
       {/* Conteúdo Principal */}
       <div className="relative flex flex-col md:flex-row items-start justify-between px-4 md:pl-[130px] md:pr-[60px]">
         {/* Título e Texto */}
-        <div className="flex flex-col w-full md:w-auto mt-8 md:mt-[180px] max-w-[200px] md:max-w-[320px]">
+        <div className="flex flex-col w-full md:w-auto mt-12 md:mt-[180px] max-w-[200px] md:max-w-[320px]">
           <motion.h2
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}

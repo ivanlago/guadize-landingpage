@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 
 export default function About() {
@@ -27,17 +26,17 @@ export default function About() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
-      className="relative w-full"
+      className="relative w-full md:h-[calc(100vh+230px)] h-[calc(100vh)]"
       style={{
-        height: "calc(100vh + 230px)",
+        // height: "calc(100vh + 230px)",
         background:
           "linear-gradient(to right, rgba(0, 112, 225, 0.20) 0%, rgba(0, 112, 225, 0.00) 100%)",
       }}
     >
       {/* Conteúdo Principal */}
-      <div className="relative flex flex-col md:flex-row items-start justify-between pl-4 md:pl-[130px] pr-4 md:pr-[60px]">
+      <div className="relative flex flex-col md:flex-row items-start justify-between px-4 md:pl-[130px] md:pr-[60px]">
         {/* Título e Texto */}
-        <div className="flex flex-col w-full md:w-auto mt-[180px] max-w-[200px] md:max-w-[320px]">
+        <div className="flex flex-col w-full md:w-auto mt-8 md:mt-[180px] max-w-[200px] md:max-w-[320px]">
           <motion.h2
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -67,7 +66,8 @@ export default function About() {
             alt="Dispositivos"
             width={800}
             height={500}
-            className="object-contain w-full md:w-auto"
+            className="object-contain w-full md:w-auto md:scale-90"
+            style={{ transformOrigin: "center" }}
           />
         </div>
       </div>

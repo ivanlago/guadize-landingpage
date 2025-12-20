@@ -25,23 +25,18 @@ export default function Header() {
       const navCenter = headerTop + navHeight / 2; // Centro vertical da Nav (77.5px)
       const minLogoTop = 200; // Distância mínima da logo ao topo (offsetTop inicial)
 
-      // Detecta movimento de scroll baseado no offsetTop inicial da logo
-      // Como a logo começa a 200px do topo (minLogoTop), usamos esse valor como referência
-      if (scrollY > minLogoTop) {
-        setHasScrolled(true);
-      } else {
-        setHasScrolled(false);
-      }
-
       // Posição da logo em relação ao viewport quando ela está em absolute
       const logoViewportTop = minLogoTop - scrollY;
 
       // Se a logo "subiu" até o centro da Nav, muda para fixed e alinha
+      // E também muda a logo quando a Nav alcança logo1.svg
       if (logoViewportTop <= navCenter) {
         setLogoPosition({ top: navCenter, position: "fixed" });
+        setHasScrolled(true); // Muda para logo2.png quando a Nav alcança a logo
       } else {
         // Mantém como absolute a 200px do topo do documento
         setLogoPosition({ top: minLogoTop, position: "absolute" });
+        setHasScrolled(false); // Mantém logo1.svg
       }
     };
 

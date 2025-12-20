@@ -31,7 +31,7 @@ export default function Subscription() {
     >
       {/* Div Superior */}
       <div
-        className="relative flex items-center justify-center h-[120px] md:h-[150px]"
+        className="relative flex items-center justify-center h-[90px] md:h-[130px]"
         style={{
           background:
             "linear-gradient(to bottom, rgba(0, 112, 225, 0.10) 0%, rgba(0, 112, 225, 0.00) 100%)",
@@ -42,22 +42,22 @@ export default function Subscription() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="absolute font-termina font-normal text-[#0070E1] uppercase top-15 md:top-30"
+          className="absolute font-termina font-normal text-[#0070E1] uppercase top-10 md:top-20"
           style={{ top: "80px md:120px" }}
         >
           COMO FUNCIONA
         </motion.p>
       </div>
 
-              {/* Conteúdo Principal */}
-              <div className="flex flex-col items-center pl-[130px] md:pl-[130px] pr-4 md:pr-8 pt-1 md:pt-4 pb-12 md:pb-[78px]">
+      {/* Conteúdo Principal */}
+      <div className="flex flex-col pt-1 md:pt-4 pb-12">
         {/* Título */}
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="font-termina font-bold text-[#091213] text-center text-xl sm:text-3xl md:text-4xl lg:text-5xl mb-6 uppercase max-w-4xl"
+          className="font-termina font-bold text-[#091213] text-center text-xl sm:text-3xl md:text-4xl lg:text-5xl mb-6 uppercase max-w-4xl mx-auto px-4 md:px-8"
         >
           DO HARDWARE À NUVEM SIMPLIFICAMOS SUA PROTEÇÃO.
         </motion.h2>
@@ -68,37 +68,57 @@ export default function Subscription() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="font-inter text-[#091213] text-center text-xs sm:text-lg md:text-xl mb-12 md:mb-24 max-w-6xl"
+          className="font-inter text-[#091213] text-center text-xs sm:text-lg md:text-xl mb-12 md:mb-24 max-w-6xl mx-auto px-4 md:px-8"
         >
           Eliminamos o alto custo inicial. Você foca no seu negócio, nós
           cuidamos de todo o ecossistema de vigilância.
         </motion.p>
 
         {/* 3 Colunas */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 max-w-6xl w-full">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.subtitle}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="flex flex-col items-start text-left"
-            >
-              <h3 className="font-termina font-bold text-[#091213] text-sm md:text-lg mb-3">
-                {feature.subtitle}
-              </h3>
-              <p className="font-inter text-gray-500 text-sm md:text-base leading-relaxed">
-                {feature.text}
-              </p>
-            </motion.div>
-          ))}
+        <div className="relative w-full px-4 md:px-0">
+          {features.map((feature, index) => {
+            let positionClass = "";
+            if (index === 0) {
+              positionClass = "md:absolute md:left-[130px]";
+            } else if (index === 1) {
+              positionClass = "md:absolute md:left-1/2 md:-translate-x-1/2";
+            } else if (index === 2) {
+              positionClass = "md:absolute md:right-[130px]";
+            }
+
+            return (
+              <motion.div
+                key={feature.subtitle}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.15 }}
+                className={`flex flex-col items-start text-left w-full md:w-auto ${positionClass} ${
+                  index > 0 ? "mt-8 md:mt-0" : ""
+                }`}
+                style={
+                  index === 0
+                    ? { maxWidth: "320px" }
+                    : index === 1
+                    ? { maxWidth: "320px" }
+                    : { maxWidth: "320px" }
+                }
+              >
+                <h3 className="font-termina font-bold text-[#091213] text-sm md:text-lg mb-3">
+                  {feature.subtitle}
+                </h3>
+                <p className="font-inter text-gray-500 text-sm md:text-base leading-relaxed">
+                  {feature.text}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
 
       {/* Div Inferior */}
       <div
-        className="absolute bottom-0 left-0 right-0 flex items-center justify-center md:pb-[100px]"
+        className="absolute bottom-0 left-0 right-0 flex items-center justify-center md:pb-[60px]"
         style={{
           height: "150px",
           background:

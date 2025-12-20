@@ -12,7 +12,7 @@ export default function Footer() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
-      className="w-full px-4 md:px-8 relative h-auto md:h-[500px]"
+      className="w-full relative h-auto md:h-[500px]"
       style={{
         backgroundColor: "#0070E1",
         overflow: "visible",
@@ -20,9 +20,9 @@ export default function Footer() {
         paddingBottom: "40px",
       }}
     >
-      <div className="flex flex-col md:flex-row items-start justify-between gap-24 md:gap-12 max-w-7xl mx-auto h-full relative pl-[130px] md:pl-[130px] pr-4 md:pr-8">
+      <div className="flex flex-col md:flex-row items-start justify-between gap-24 md:gap-12 h-full relative px-4 md:px-0">
         {/* Primeira Coluna */}
-        <div className="flex flex-col items-start gap-8 w-full md:w-auto">
+        <div className="flex flex-col items-start gap-8 w-full md:w-auto md:!ml-[130px]">
           <Link href="/">
             <Image
               src="/logo3.svg"

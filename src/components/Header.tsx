@@ -1,17 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [logoPosition, setLogoPosition] = useState<{
-    top: number;
-    position: "absolute" | "fixed";
-  }>({ top: 200, position: "absolute" });
+  const [logoTop, setLogoTop] = useState(200);
   const [hasScrolled, setHasScrolled] = useState(false);
-  const logoRef = useRef<HTMLAnchorElement>(null);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -20,24 +16,23 @@ export default function Header() {
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      const headerTop = 40; // Posição fixa do Header
       const navHeight = 75; // Altura da Nav em desktop
+      const headerTop = 40; // Posição fixa do Header
       const navCenter = headerTop + navHeight / 2; // Centro vertical da Nav (77.5px)
-      const minLogoTop = 200; // Distância mínima da logo ao topo (offsetTop inicial)
+      const initialLogoTop = 200; // Posição inicial da logo
 
-      // Posição da logo em relação ao viewport quando ela está em absolute
-      const logoViewportTop = minLogoTop - scrollY;
-
-      // Se a logo "subiu" até o centro da Nav, muda para fixed e alinha
-      // E também muda a logo quando a Nav alcança logo1.svg
-      if (logoViewportTop <= navCenter) {
-        setLogoPosition({ top: navCenter, position: "fixed" });
-        setHasScrolled(true); // Muda para logo2.png quando a Nav alcança a logo
+      // Detecta movimento de scroll para trocar a imagem da logo
+      if (scrollY > initialLogoTop) {
+        setHasScrolled(true);
       } else {
-        // Mantém como absolute a 200px do topo do documento
-        setLogoPosition({ top: minLogoTop, position: "absolute" });
-        setHasScrolled(false); // Mantém logo1.svg
+        setHasScrolled(false);
       }
+
+      // Calcula a nova posição da logo
+      // Ela começa em 200px e sobe conforme o scroll (200 - scrollY)
+      // Mas não pode subir além do centro da nav (navCenter)
+      const newTop = Math.max(navCenter, initialLogoTop - scrollY);
+      setLogoTop(newTop);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -48,40 +43,44 @@ export default function Header() {
 
   const menuLinks = [
     { href: "#inteligencia", label: "INTELIGÊNCIA" },
-    { href: "#quem-somos", label: "QUEM SOMOS" },
-    { href: "#assinatura", label: "ASSINATURA" },
-    { href: "#contato", label: "CONTATO" },
+    { href: "#about", label: "QUEM SOMOS" },
+    { href: "#subscription", label: "ASSINATURA" },
+    { href: "#footer", label: "CONTATO" },
   ];
 
   return (
     <>
-      {/* Logo - Posicionada à esquerda, 130px da margem */}
-      <Link
-        ref={logoRef}
-        href="/"
-        className="hidden md:block left-4 md:left-[130px] cursor-pointer z-50"
-        style={{
-          position: logoPosition.position,
-          top: `${logoPosition.top}px`,
-          transform: "translateY(-50%)",
-        }}
+      {/* Container fixo para a Logo - Isolado do fluxo do documento */}
+      <div
+        className="fixed top-0 left-0 w-full h-0 z-50 pointer-events-none"
+        aria-hidden="true"
       >
-        <Image
-          src={!hasScrolled ? "/logo1.svg" : "/logo2.png"}
-          alt="Guardize Logo"
-          width={85}
-          height={93}
-          priority
-          className="w-[70.4px] h-auto md:w-[85px]"
-        />
-      </Link>
+        <Link
+          href="/"
+          className="hidden lg:block header-desktop-logo absolute left-4 lg:left-[130px] cursor-pointer pointer-events-auto"
+          style={{
+            top: `${logoTop}px`,
+            transform: "translateY(-50%)",
+            transition: "top 0.1s linear", // Suaviza levemente o movimento se houver jank, mas pode ser removido para precisão total
+          }}
+        >
+          <Image
+            src={!hasScrolled ? "/logo1.svg" : "/logo2.png"}
+            alt="Guardize Logo"
+            width={85}
+            height={93}
+            priority
+            className="w-[70.4px] h-auto lg:w-[85px]"
+          />
+        </Link>
+      </div>
 
       <header
-        className="fixed right-4 md:left-1/2 md:-translate-x-1/2 md:right-auto z-50 px-0"
+        className="fixed right-4 lg:left-1/2 lg:-translate-x-1/2 lg:right-auto z-50 px-0 header-container"
         style={{ top: "40px" }}
       >
         <nav
-          className="flex items-center justify-center gap-12 relative md:px-[60px] md:py-7 p-0 w-[72px] md:w-[839px] h-[72px] md:h-[75px]"
+          className="flex items-center justify-center gap-12 relative lg:px-[60px] lg:py-7 p-0 w-[72px] lg:w-[839px] h-[72px] lg:h-[75px] header-nav"
           style={{
             borderRadius: "50px",
             border: "1px solid rgba(255, 255, 255, 0.18)",
@@ -92,7 +91,7 @@ export default function Header() {
           }}
         >
           {/* Menu Desktop - Visível apenas em telas maiores */}
-          <div className="hidden md:flex items-center gap-12">
+          <div className="hidden lg:flex header-desktop-menu items-center gap-12">
             {menuLinks.map((link) => (
               <Link
                 key={link.href}
@@ -114,7 +113,7 @@ export default function Header() {
           <button
             type="button"
             onClick={toggleMenu}
-            className="md:hidden flex flex-col gap-1.5 justify-center items-center"
+            className="lg:hidden header-mobile-button flex flex-col gap-1.5 justify-center items-center"
             aria-label="Toggle menu"
             style={{
               width: "60px",
@@ -145,7 +144,7 @@ export default function Header() {
         {/* Menu Mobile Dropdown - Fora do nav para backdrop-filter funcionar */}
         {isMenuOpen && (
           <div
-            className="md:hidden fixed top-[152px] right-4 flex flex-col gap-4 z-50"
+            className="lg:hidden header-mobile-dropdown fixed top-[152px] right-4 flex flex-col gap-4 z-50"
             style={{
               borderRadius: "20px",
               border: "1px solid rgba(255, 255, 255, 0.18)",

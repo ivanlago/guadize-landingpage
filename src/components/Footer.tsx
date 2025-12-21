@@ -1,28 +1,22 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 
 export default function Footer() {
   return (
-    <motion.footer
-      id="contato"
+    <motion.section
+      id="footer"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
-      className="w-full relative h-auto md:h-[500px]"
-      style={{
-        backgroundColor: "#0070E1",
-        overflow: "visible",
-        paddingTop: "62px",
-        paddingBottom: "40px",
-      }}
+      className="w-full h-screen lg:h-[450px] bg-[#0070E1] flex pr-4 pl-4 lg:px-[130px] relative"
     >
-      <div className="flex flex-col md:flex-row items-start justify-between gap-24 md:gap-12 h-full relative px-4 md:px-0 md:pr-[400px]">
-        {/* Primeira Coluna */}
-        <div className="flex flex-col items-start gap-8 w-full md:w-auto md:!ml-[130px]">
+      <div className="w-full flex flex-col lg:flex-row justify-start lg:justify-between lg:pt-18 pt-10 gap-20 lg:gap-0">
+        {/* Coluna 1 */}
+        <div className="flex flex-col text-left gap-4 lg:gap-8">
           <Link href="/">
             <Image
               src="/logo3.svg"
@@ -48,29 +42,10 @@ export default function Footer() {
           </a>
         </div>
 
-        {/* Segunda Coluna - Centralizada */}
-        <div
-          className="flex flex-col items-start gap-1 text-white w-full md:w-auto md:absolute md:left-1/2 md:-translate-x-1/2 mb-[300px] md:mb-0 z-20"
-          style={{ maxWidth: "300px" }}
-        >
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="font-termina font-bold text-lg md:text-xl uppercase mb-3"
-          >
-            DÚVIDAS?
-          </motion.h3>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-inter text-sm md:text-base mb-3"
-          >
-            Entre em contato conosco
-          </motion.p>
+        {/* Coluna 2 */}
+        <div className="flex flex-col text-left text-white">
+          <h2 className="font-termina uppercase font-bold mb-3">DÚVIDAS?</h2>
+          <p className="font-inter mb-3">Entre em contato conosco</p>
           <a
             href="https://wa.me/5511936184301"
             target="_blank"
@@ -127,25 +102,19 @@ export default function Footer() {
             </a>
           </div>
         </div>
+        <div className="w-2xs h-2 bg-[#0070E1]"></div>
       </div>
 
-      {/* Imagem Celular - Fora do flex para não interferir */}
-      <div
-        className="absolute"
-        style={{
-          right: "0",
-          bottom: "0",
-          zIndex: 5,
-        }}
-      >
+      {/* Imagem Celular - Alinhada à direita inferior */}
+      <div className="absolute right-0 bottom-0 z-5">
         <Image
           src="/celular4.png"
           alt="Celular"
           width={300}
           height={600}
-          className="object-contain h-[300px] md:h-[550px] w-auto"
+          className="object-contain h-[300px] md:h-[500px] lg:h-[550px] w-auto"
         />
       </div>
-    </motion.footer>
+    </motion.section>
   );
 }

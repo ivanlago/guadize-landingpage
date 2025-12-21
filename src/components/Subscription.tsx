@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 export default function Subscription() {
   const features = [
@@ -22,47 +21,36 @@ export default function Subscription() {
 
   return (
     <motion.section
-      id="assinatura"
+      id="subscription"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
-      className="relative w-full h-screen md:h-[calc(100vh+100px)]"
+      className="w-full h-auto"
     >
-      {/* Div Superior */}
+      {/* Div com "COMO FUNCIONA" */}
       <div
-        className="relative flex items-center justify-center h-[90px] md:h-[130px]"
+        className="w-full lg:h-[160px] h-[100px] flex justify-center"
         style={{
           background:
             "linear-gradient(to bottom, rgba(0, 112, 225, 0.10) 0%, rgba(0, 112, 225, 0.00) 100%)",
         }}
       >
-        <motion.p
-          initial={{ opacity: 0, y: -10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="absolute font-termina font-normal text-[#0070E1] uppercase top-10 md:top-20"
-          style={{ top: "80px md:120px" }}
-        >
+        <p className="font-termina font-normal text-[#0070E1] uppercase lg:mt-30 mt-10">
           COMO FUNCIONA
-        </motion.p>
+        </p>
       </div>
-
-      {/* Conteúdo Principal */}
-      <div className="flex flex-col pt-1 md:pt-4 pb-12">
-        {/* Título */}
+      <div className="px-18">
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="font-termina font-bold text-[#091213] text-center text-xl sm:text-3xl md:text-4xl lg:text-5xl mb-6 uppercase max-w-4xl mx-auto px-4 md:px-8"
+          className="font-termina font-bold text-[#091213] text-center text-md lg:text-3xl mb-6 w-full lg:w-3xl mx-auto"
         >
           DO HARDWARE À NUVEM SIMPLIFICAMOS SUA PROTEÇÃO.
         </motion.h2>
 
-        {/* Texto */}
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -73,56 +61,32 @@ export default function Subscription() {
           Eliminamos o alto custo inicial. Você foca no seu negócio, nós
           cuidamos de todo o ecossistema de vigilância.
         </motion.p>
-
-        {/* 3 Colunas */}
-        <div className="relative w-full px-4 md:px-0">
-          {features.map((feature, index) => {
-            let positionClass = "";
-            if (index === 0) {
-              positionClass = "md:absolute md:left-[130px]";
-            } else if (index === 1) {
-              positionClass = "md:absolute md:left-1/2 md:-translate-x-1/2";
-            } else if (index === 2) {
-              positionClass = "md:absolute md:right-[130px]";
-            }
-
-            return (
-              <motion.div
-                key={feature.subtitle}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-                className={`flex flex-col items-start text-left w-full md:w-auto ${positionClass} ${
-                  index > 0 ? "mt-8 md:mt-0" : ""
-                }`}
-                style={
-                  index === 0
-                    ? { maxWidth: "320px" }
-                    : index === 1
-                    ? { maxWidth: "320px" }
-                    : { maxWidth: "320px" }
-                }
-              >
-                <h3 className="font-termina font-bold text-[#091213] text-sm md:text-lg mb-3">
-                  {feature.subtitle}
-                </h3>
-                <p className="font-inter text-gray-500 text-sm md:text-base leading-relaxed">
-                  {feature.text}
-                </p>
-              </motion.div>
-            );
-          })}
-        </div>
       </div>
-
-      {/* Div Inferior */}
+      {/* 3 Colunas */}
+      <div className="w-full flex flex-col lg:flex-row justify-between gap-12 pb-12 px-18 lg:px-[130px]">
+        {features.map((feature, index) => (
+          <motion.div
+            key={feature.subtitle}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: index * 0.15 }}
+            className="flex flex-col text-left w-full lg:w-auto lg:flex-1"
+          >
+            <h3 className="font-termina font-bold text-[#091213] text-sm lg:text-lg mb-3">
+              {feature.subtitle}
+            </h3>
+            <p className="font-inter text-gray-500 text-sm lg:text-base leading-relaxed">
+              {feature.text}
+            </p>
+          </motion.div>
+        ))}
+      </div>
       <div
-        className="absolute bottom-0 left-0 right-0 flex items-center justify-center md:pb-[60px]"
+        className="w-full h-[130px] flex justify-center pb-15"
         style={{
-          height: "150px",
           background:
-            "linear-gradient(to bottom, rgba(0, 112, 225, 0.00) 0%, rgba(0, 112, 225, 0.10) 100%)",
+            "linear-gradient(to top, rgba(0, 112, 225, 0.10) 0%, rgba(0, 112, 225, 0.00) 100%)",
         }}
       >
         <a

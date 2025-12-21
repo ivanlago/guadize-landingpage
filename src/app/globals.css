@@ -41,3 +41,61 @@ body {
   filter: brightness(0) saturate(100%) invert(27%) sepia(96%) saturate(1789%)
     hue-rotate(197deg) brightness(98%) contrast(101%);
 }
+
+/* Fix Hero height to prevent layout shifts from Header logo changes */
+#hero {
+  height: calc(100vh - 160px) !important;
+  min-height: calc(100vh - 160px) !important;
+  max-height: calc(100vh - 160px) !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 768px) {
+  #hero {
+    height: 100vh !important;
+    min-height: 100vh !important;
+    max-height: 100vh !important;
+  }
+}
+
+/* Media query específica para iPad Pro - força menu mobile */
+/* iPad Pro 11": 834x1194px, iPad Pro 12.9": 1024x1366px */
+/* Detecta larguras entre 834px e 1024px (inclusive) para forçar menu mobile */
+@media only screen 
+  and (min-width: 834px) 
+  and (max-width: 1024px) {
+  /* Força o menu desktop a ficar oculto no iPad Pro */
+  .header-desktop-menu {
+    display: none !important;
+  }
+  
+  /* Força o botão hambúrguer a ficar visível no iPad Pro */
+  .header-mobile-button {
+    display: flex !important;
+  }
+  
+  /* Força a logo desktop a ficar oculta no iPad Pro */
+  .header-desktop-logo {
+    display: none !important;
+  }
+  
+  /* Ajusta a largura do Nav para formato mobile no iPad Pro */
+  .header-nav {
+    width: 72px !important;
+    height: 72px !important;
+    padding: 0 !important;
+  }
+  
+  /* Alinha o header à direita como no formato mobile no iPad Pro */
+  .header-container {
+    left: auto !important;
+    right: 1rem !important;
+    transform: none !important;
+  }
+  
+  /* Força o dropdown mobile a ficar visível no iPad Pro */
+  /* Usa maior especificidade para sobrescrever lg:hidden do Tailwind */
+  div.header-mobile-dropdown {
+    display: flex !important;
+  }
+}

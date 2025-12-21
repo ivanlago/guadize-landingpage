@@ -7,7 +7,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="flex flex-col items-start w-full px-4 md:px-[130px]"
+      className="flex flex-col items-start w-full lg:h-screen px-4 lg:px-[130px]"
       style={{
         background:
           "linear-gradient(to right, rgba(0, 112, 225, 0.20) 0%, rgba(0, 112, 225, 0.00) 100%)",
@@ -50,7 +50,7 @@ export default function Hero() {
 
       {/* Título 3 */}
       <h1
-        className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-4"
+        className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6"
         style={{
           color: "#091213",
         }}
@@ -61,7 +61,7 @@ export default function Hero() {
       {/* Texto */}
       <p
         id="inteligencia"
-        className="font-inter text-left text-base sm:text-lg md:text-xl lg:text-2xl mt-4 mb-8"
+        className="font-inter text-left text-base sm:text-lg md:text-xl lg:text-2xl mb-6"
         style={{
           color: "#737373",
         }}
@@ -74,7 +74,7 @@ export default function Hero() {
         href="https://api.whatsapp.com/send/?phone=5511936184301&text=Quero%20saber%20mais%20sobre%20monitoramento%20inteligente%20com%20o%20Guardize%21"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-sm md:text-base group mb-8"
+        className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-sm md:text-base group mb-12 lg:mb-4"
         style={{
           color: "#091213",
         }}

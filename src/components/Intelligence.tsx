@@ -39,7 +39,7 @@ export default function Intelligence() {
 
   return (
     <motion.section
-      id="inteligencia"
+      // id="inteligencia"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
@@ -47,16 +47,16 @@ export default function Intelligence() {
       className="w-full my-0"
     >
       {/* Div com gradiente antes das imagens em desktop */}
-      <div
+      {/* <div
         className="w-full"
         style={{
           height: "130px",
           background:
             "linear-gradient(to right, rgba(0, 112, 225, 0.20) 0%, rgba(0, 112, 225, 0.00) 100%)",
         }}
-      />
+      /> */}
       {/* Desktop Layout */}
-      <div className="hidden md:flex flex-col gap-4">
+      <div className="hidden lg:flex flex-col gap-4">
         {items.map((item, index) => (
           <div
             key={item.subtitle}

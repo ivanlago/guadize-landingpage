@@ -2,23 +2,22 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <motion.section
+    <section
       id="hero"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      className="flex flex-col items-start w-full h-auto px-4 md:px-[130px]"
+      className="flex flex-col items-start w-full px-4 md:px-[130px]"
       style={{
         background:
           "linear-gradient(to right, rgba(0, 112, 225, 0.20) 0%, rgba(0, 112, 225, 0.00) 100%)",
       }}
     >
-      {/* Logo - Visível apenas em mobile */}
-      <Link href="/" className="lg:hidden cursor-pointer z-50 mt-33 mb-8">
+      {/* Logo - Visível em mobile e tablets */}
+      <Link
+        href="/"
+        className="hero-mobile-logo lg:hidden cursor-pointer z-50 mt-33 mb-8"
+      >
         <Image
           src="/logo1.svg"
           alt="Guardize Logo"
@@ -30,56 +29,45 @@ export default function Hero() {
       </Link>
 
       {/* Título 1 */}
-      <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
+      <h1
         className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight lg:mt-68"
         style={{
           color: "#091213",
         }}
       >
         Segurança 24h
-      </motion.h1>
+      </h1>
 
       {/* Título 2 */}
-      <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
+      <h1
         className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight"
         style={{
           color: "#091213",
         }}
       >
         com a precisão do
-      </motion.h1>
+      </h1>
 
       {/* Título 3 */}
-      <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.3 }}
+      <h1
         className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-4"
         style={{
           color: "#091213",
         }}
       >
         reconhecimento facial.
-      </motion.h1>
+      </h1>
 
       {/* Texto */}
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
+      <p
+        id="inteligencia"
         className="font-inter text-left text-base sm:text-lg md:text-xl lg:text-2xl mt-4 mb-8"
         style={{
           color: "#737373",
         }}
       >
         Identifica, monitora e alerta sua equipe.
-      </motion.p>
+      </p>
 
       {/* Botão Simular Plano */}
       <a
@@ -104,6 +92,6 @@ export default function Hero() {
           Simular Plano
         </span>
       </a>
-    </motion.section>
+    </section>
   );
 }

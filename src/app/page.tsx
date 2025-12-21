@@ -15,7 +15,7 @@ export default function Home() {
       <About />
       <Subscription />
       <Footer2 />
-      <Footer />
+      {/* <Footer /> */}
     </main>
   );
 }

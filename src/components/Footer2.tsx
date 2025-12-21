@@ -102,11 +102,19 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <div className="w-2xs h-2 bg-[#0070E1]"></div>
+        <div className="absolute right-0 bottom-0 z-5">
+          <Image
+            src="/celular4.png"
+            alt="Celular"
+            width={300}
+            height={600}
+            className="object-contain h-[300px] md:h-[500px] lg:h-[550px] w-auto"
+          />
+        </div>
       </div>
 
       {/* Imagem Celular - Alinhada à direita inferior */}
-      <div className="absolute right-0 bottom-0 z-5">
+      {/* <div className="absolute right-0 bottom-0 z-5">
         <Image
           src="/celular4.png"
           alt="Celular"
@@ -114,7 +122,7 @@ export default function Footer() {
           height={600}
           className="object-contain h-[300px] md:h-[500px] lg:h-[550px] w-auto"
         />
-      </div>
+      </div> */}
     </motion.section>
   );
 }

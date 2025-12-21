@@ -93,8 +93,10 @@ export default function Subscription() {
           href="https://api.whatsapp.com/send/?phone=5511936184301&text=Quero%20saber%20mais%20sobre%20monitoramento%20inteligente%20com%20o%20Guardize%21"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-black group"
-          style={{ marginTop: "20px" }}
+          className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-sm md:text-base group mb-8"
+          style={{
+            color: "#091213",
+          }}
         >
           <span className="transition-transform duration-300 group-hover:scale-105 inline-block">
             <Image
@@ -102,7 +104,7 @@ export default function Subscription() {
               alt="Seta"
               width={24}
               height={24}
-              className="group-hover-svg-blue transition-all duration-300"
+              className="w-5 h-5 md:w-6 md:h-6 transition-all duration-300 group-hover-svg-blue"
             />
           </span>
           <span className="transition-all duration-300 group-hover:text-[#0070E1] group-hover:scale-105 inline-block">

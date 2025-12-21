@@ -74,7 +74,7 @@ export default function Hero() {
         href="https://api.whatsapp.com/send/?phone=5511936184301&text=Quero%20saber%20mais%20sobre%20monitoramento%20inteligente%20com%20o%20Guardize%21"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-sm md:text-base group mb-12 lg:mb-4"
+        className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-sm md:text-base group mb-10 lg:mb-4"
         style={{
           color: "#091213",
         }}

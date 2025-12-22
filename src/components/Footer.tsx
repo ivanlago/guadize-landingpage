@@ -12,9 +12,9 @@ export default function Footer() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
-      className="w-full h-screen lg:h-[450px] bg-[#0070E1] flex pr-4 pl-4 lg:px-[130px] relative"
+      className="w-full h-screen lg:h-[450px] bg-[#0070E1] flex pl-4 lg:pl-[130px] relative overflow-visible"
     >
-      <div className="w-full flex flex-col lg:flex-row justify-start lg:justify-between lg:pt-18 pt-10 gap-20 lg:gap-0">
+      <div className="w-full flex flex-col lg:flex-row justify-start  lg:pt-18 pt-10 gap-15 lg:gap-60">
         {/* Coluna 1 */}
         <div className="flex flex-col text-left gap-4 lg:gap-8">
           <Link href="/">
@@ -102,17 +102,22 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <div className="w-2xs h-2 bg-[#0070E1]"></div>
       </div>
 
-      {/* Imagem Celular - Alinhada à direita inferior */}
-      <div className="absolute right-0 bottom-0 z-5">
+      {/* Coluna 3 - Imagem posicionada absolutamente fora do flex container */}
+      <div
+        className="absolute footer-celular-container z-5"
+        style={{
+          right: 0,
+          bottom: 0,
+        }}
+      >
         <Image
           src="/celular4.png"
           alt="Celular"
           width={300}
           height={600}
-          className="object-contain h-[300px] md:h-[500px] lg:h-[550px] w-auto"
+          className="object-contain footer-celular-image w-auto"
         />
       </div>
     </motion.section>

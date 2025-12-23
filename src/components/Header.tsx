@@ -70,7 +70,7 @@ export default function Header() {
             width={85}
             height={93}
             priority
-            className="w-[70.4px] h-auto lg:w-[85px]"
+            className="w-[70.4px] h-auto lg:w-[85px] hover:opacity-80 transition-opacity"
           />
         </Link>
       </div>

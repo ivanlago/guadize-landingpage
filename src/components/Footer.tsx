@@ -23,7 +23,7 @@ export default function Footer() {
               alt="Logo Guardize"
               width={120}
               height={60}
-              className="mb-2"
+              className="mb-2 hover:opacity-80 transition-opacity"
             />
           </Link>
           <motion.p

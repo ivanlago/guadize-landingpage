@@ -36,9 +36,15 @@ export default function Subscription() {
             "linear-gradient(to bottom, rgba(0, 112, 225, 0.10) 0%, rgba(0, 112, 225, 0.00) 100%)",
         }}
       >
-        <p className="font-termina font-normal text-[#0070E1] uppercase lg:mt-30 mt-10">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="font-termina font-normal text-[#0070E1] uppercase lg:mt-30 mt-10"
+        >
           COMO FUNCIONA
-        </p>
+        </motion.p>
       </div>
       <div className="px-18">
         <motion.h2
@@ -73,12 +79,24 @@ export default function Subscription() {
             transition={{ duration: 0.5, delay: index * 0.15 }}
             className="flex flex-col text-left w-full lg:w-auto lg:flex-1"
           >
-            <h3 className="font-termina font-bold text-[#091213] text-sm lg:text-lg mb-3">
+            <motion.h3
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.15 + 0.1 }}
+              className="font-termina font-bold text-[#091213] text-sm lg:text-lg mb-3"
+            >
               {feature.subtitle}
-            </h3>
-            <p className="font-inter text-gray-500 text-sm lg:text-base leading-relaxed">
+            </motion.h3>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.15 + 0.2 }}
+              className="font-inter text-gray-500 text-sm lg:text-base leading-relaxed"
+            >
               {feature.text}
-            </p>
+            </motion.p>
           </motion.div>
         ))}
       </div>

@@ -62,18 +62,36 @@ export default function About() {
           borderBottom: "1px solid rgba(0, 112, 225, 0.40)",
         }}
       >
-        <div className="flex flex-col">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col"
+        >
           <h2 className="font-termina font-bold">Mobile</h2>
           <p>Controle total na mão</p>
-        </div>
-        <div className="flex flex-col">
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="flex flex-col"
+        >
           <h2 className="font-termina font-bold">Desktop</h2>
           <p>Visão ampla e precisa</p>
-        </div>
-        <div className="flex flex-col">
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="flex flex-col"
+        >
           <h2 className="font-termina font-bold">Tablet</h2>
           <p>Flexível para a sua rotina</p>
-        </div>
+        </motion.div>
       </div>
     </motion.section>
   );

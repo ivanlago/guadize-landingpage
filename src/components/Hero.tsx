@@ -2,11 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section
+    <motion.section
       id="hero"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6 }}
       className="flex flex-col items-start w-full lg:h-screen px-4 lg:px-[130px]"
       style={{
         background:
@@ -29,45 +33,57 @@ export default function Hero() {
       </Link>
 
       {/* Título 1 */}
-      <h1
+      <motion.h1
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.1 }}
         className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight lg:mt-68"
         style={{
           color: "#091213",
         }}
       >
         Segurança 24h
-      </h1>
+      </motion.h1>
 
       {/* Título 2 */}
-      <h1
+      <motion.h1
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
         className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight"
         style={{
           color: "#091213",
         }}
       >
         com a precisão do
-      </h1>
+      </motion.h1>
 
       {/* Título 3 */}
-      <h1
+      <motion.h1
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.3 }}
         className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6"
         style={{
           color: "#091213",
         }}
       >
         reconhecimento facial.
-      </h1>
+      </motion.h1>
 
       {/* Texto */}
-      <p
+      <motion.p
         id="inteligencia"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.4 }}
         className="font-inter text-left text-base sm:text-lg md:text-xl lg:text-2xl mb-6"
         style={{
           color: "#737373",
         }}
       >
         Identifica, monitora e alerta sua equipe.
-      </p>
+      </motion.p>
 
       {/* Botão Simular Plano */}
       <a
@@ -92,6 +108,6 @@ export default function Hero() {
           Simular Plano
         </span>
       </a>
-    </section>
+    </motion.section>
   );
 }

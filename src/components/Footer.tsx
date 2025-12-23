@@ -26,7 +26,15 @@ export default function Footer() {
               className="mb-2"
             />
           </Link>
-          <p className="text-white text-lg uppercase font-inter">POWERED BY</p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-white text-lg uppercase font-inter"
+          >
+            POWERED BY
+          </motion.p>
           <a
             href="https://www.devialize.com"
             target="_blank"
@@ -44,8 +52,24 @@ export default function Footer() {
 
         {/* Coluna 2 */}
         <div className="flex flex-col text-left text-white">
-          <h2 className="font-termina uppercase font-bold mb-3">DÚVIDAS?</h2>
-          <p className="font-inter mb-3">Entre em contato conosco</p>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="font-termina uppercase font-bold mb-3"
+          >
+            DÚVIDAS?
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="font-inter mb-3"
+          >
+            Entre em contato conosco
+          </motion.p>
           <a
             href="https://wa.me/5511936184301"
             target="_blank"

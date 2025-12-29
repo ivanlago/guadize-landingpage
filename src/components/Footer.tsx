@@ -13,6 +13,10 @@ export default function Footer() {
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
       className="w-full h-screen bg-[#0070E1] flex pl-4 lg:pl-[130px] relative overflow-visible mb-0 pb-0"
+      style={{
+        height: "100vh",
+        minHeight: "100vh",
+      }}
     >
       <div
         id="footer-content"

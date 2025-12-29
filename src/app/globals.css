@@ -36,6 +36,18 @@ body {
   font-family: var(--font-inter), sans-serif;
 }
 
+/* Garante que o Footer tenha altura de 100vh no Safari */
+#footer {
+  min-height: 100vh;
+}
+
+/* Safari mobile fix - usa -webkit-fill-available */
+@supports (-webkit-touch-callout: none) {
+  #footer {
+    min-height: -webkit-fill-available;
+  }
+}
+
 /* Hover effect for SVG arrows in Simular Plano buttons */
 .group:hover .group-hover-svg-blue {
   filter: brightness(0) saturate(100%) invert(27%) sepia(96%) saturate(1789%)

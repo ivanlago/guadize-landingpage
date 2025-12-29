@@ -16,7 +16,7 @@ export default function Footer() {
     >
       <div
         id="footer-content"
-        className="w-full flex flex-col justify-start lg:pt-18 pt-10 gap-15 lg:gap-80"
+        className="footer-content-container w-full flex flex-col justify-start lg:pt-18 pt-10 gap-15 lg:gap-80"
       >
         {/* Coluna 1 */}
         <div className="flex flex-col text-left gap-4 lg:gap-8">

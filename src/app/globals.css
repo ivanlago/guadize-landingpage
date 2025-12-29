@@ -92,6 +92,21 @@ body {
     min-height: 500px !important;
     opacity: 1 !important;
   }
+
+  /* Força o footer-content a ficar em colunas (flex-row) no iPad Pro */
+  #footer-content.footer-content-container,
+  .footer-content-container {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 60px !important;
+  }
+
+  /* Define altura de 400px para celular4.png no iPad Pro */
+  .footer-celular-image {
+    height: 400px !important;
+    max-height: 400px !important;
+    min-height: 400px !important;
+  }
 }
 
 /* Media query para tablets em geral (768px até 1024px) */

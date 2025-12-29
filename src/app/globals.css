@@ -154,6 +154,22 @@ body {
   }
 }
 
+/* CSS específico para Nest Hub Max (1280 x 800) */
+@media only screen and (width: 1280px) {
+  /* Define gap de 50 para footer-content no Nest Hub Max */
+  #footer-content.footer-content-container,
+  .footer-content-container {
+    gap: 200px !important;
+  }
+
+  /* Define altura de 450px para celular4.png no Nest Hub Max */
+  .footer-celular-image {
+    height: 450px !important;
+    max-height: 450px !important;
+    min-height: 450px !important;
+  }
+}
+
 /* CSS específico para iPhone SE (375px) e Samsung Galaxy S8+ (360px) - DEVE VIR DEPOIS das regras padrão */
 /* Samsung Galaxy S8+: 360px de largura */
 @media only screen and (width: 360px) {

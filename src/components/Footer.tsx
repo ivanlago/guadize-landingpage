@@ -12,7 +12,7 @@ export default function Footer() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
-      className="w-full h-screen bg-[#0070E1] flex pl-4 lg:pl-[130px] relative overflow-visible"
+      className="w-full h-screen bg-[#0070E1] flex pl-4 lg:pl-[130px] relative overflow-visible mb-0 pb-0"
     >
       <div
         id="footer-content"
@@ -74,7 +74,7 @@ export default function Footer() {
             Entre em contato conosco
           </motion.p>
           <a
-            href="https://wa.me/5511936184301"
+            href="https://api.whatsapp.com/send/?phone=5511936184301&text=Quero%20saber%20mais%20sobre%20monitoramento%20inteligente%20com%20o%20Guardize%21"
             target="_blank"
             rel="noopener noreferrer"
             className="font-inter text-sm md:text-base hover:opacity-80 transition-opacity"
@@ -139,13 +139,20 @@ export default function Footer() {
           bottom: 0,
         }}
       >
-        <Image
-          src="/celular4.png"
-          alt="Celular"
-          width={300}
-          height={600}
-          className="object-contain footer-celular-image w-auto"
-        />
+        <a
+          href="https://api.whatsapp.com/send/?phone=5511936184301&text=Quero%20saber%20mais%20sobre%20monitoramento%20inteligente%20com%20o%20Guardize%21"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:opacity-80 transition-opacity block"
+        >
+          <Image
+            src="/celular4.png"
+            alt="Celular"
+            width={300}
+            height={600}
+            className="object-contain footer-celular-image w-auto"
+          />
+        </a>
       </div>
     </motion.section>
   );

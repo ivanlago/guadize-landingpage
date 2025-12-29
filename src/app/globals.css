@@ -112,7 +112,7 @@ body {
   margin: 0 !important;
   padding: 0 !important;
   display: block !important;
-  height: 330px !important;
+  height: 310px !important;
 }
 
 /* Altura responsiva padrão */
@@ -122,9 +122,11 @@ body {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1025px) {
   .footer-celular-image {
     height: 550px !important;
+    display: flex !important;
+    flex-direction: row !important;
   }
 }
 
@@ -138,7 +140,7 @@ body {
 }
 
 /* iPhone SE: 375px de largura - usando viewport width específico */
-@media only screen and (min-width: 374px) and (max-width: 376px) {
+@media only screen and (min-width: 374px) and (max-width: 576px) {
   .footer-celular-image {
     height: 200px !important;
     max-height: 200px !important;

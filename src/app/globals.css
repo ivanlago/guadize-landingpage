@@ -125,6 +125,15 @@ body {
 @media (min-width: 1025px) {
   .footer-celular-image {
     height: 550px !important;
+  }
+
+  #footer {
+    display: flex !important;
+    flex-direction: row !important;
+    height: 450px !important;
+  }
+
+  #footer-content {
     display: flex !important;
     flex-direction: row !important;
   }

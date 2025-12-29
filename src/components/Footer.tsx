@@ -12,9 +12,12 @@ export default function Footer() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
-      className="w-full h-screen lg:h-[450px] bg-[#0070E1] flex pl-4 lg:pl-[130px] relative overflow-visible"
+      className="w-full h-screen bg-[#0070E1] flex pl-4 lg:pl-[130px] relative overflow-visible"
     >
-      <div className="w-full flex flex-col lg:flex-row justify-start  lg:pt-18 pt-10 gap-15 lg:gap-80">
+      <div
+        id="footer-content"
+        className="w-full flex flex-col justify-start lg:pt-18 pt-10 gap-15 lg:gap-80"
+      >
         {/* Coluna 1 */}
         <div className="flex flex-col text-left gap-4 lg:gap-8">
           <Link href="/">

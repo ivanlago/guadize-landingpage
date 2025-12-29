@@ -12,7 +12,7 @@ export default function Footer() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
-      className="w-full h-full bg-[#0070E1] flex pl-4 lg:pl-[130px] relative overflow-visible mb-0 pb-0"
+      className="w-full h-screen bg-[#0070E1] flex pl-4 lg:pl-[130px] relative overflow-visible mb-0 pb-0"
       style={{
         height: "100vh",
         minHeight: "100vh",

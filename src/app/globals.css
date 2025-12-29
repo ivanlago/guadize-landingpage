@@ -121,6 +121,17 @@ body {
 .footer-celular-container {
   margin: 0 !important;
   padding: 0 !important;
+  line-height: 0 !important;
+  font-size: 0 !important;
+  overflow: hidden !important;
+}
+
+.footer-celular-container > * {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+  font-size: 0 !important;
+  display: block !important;
 }
 
 .footer-celular-image {
@@ -128,6 +139,10 @@ body {
   padding: 0 !important;
   display: block !important;
   height: 310px !important;
+  line-height: 0 !important;
+  font-size: 0 !important;
+  object-fit: contain !important;
+  object-position: bottom !important;
 }
 
 /* Altura responsiva padrão */
@@ -170,20 +185,106 @@ body {
   }
 }
 
-/* CSS específico para iPhone SE (375px) e Samsung Galaxy S8+ (360px) - DEVE VIR DEPOIS das regras padrão */
-/* Samsung Galaxy S8+: 360px de largura */
-@media only screen and (width: 360px) {
+@media only screen and (min-width: 390px) and (max-width: 576px) {
+  .footer-celular-container {
+    line-height: 0 !important;
+    font-size: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .footer-celular-container > * {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+  }
+
   .footer-celular-image {
-    height: 200px !important;
-    max-height: 200px !important;
+    height: 300px !important;
+    max-height: 300px !important;
+    min-height: 300px !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+    object-position: bottom !important;
   }
 }
 
-/* iPhone SE: 375px de largura - usando viewport width específico */
-@media only screen and (min-width: 374px) and (max-width: 576px) {
+@media only screen and (min-width: 374px) and (max-width: 389px) {
+  .footer-celular-container {
+    line-height: 0 !important;
+    font-size: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .footer-celular-container > * {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+  }
+
   .footer-celular-image {
     height: 200px !important;
     max-height: 200px !important;
     min-height: 200px !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+    object-position: bottom !important;
   }
 }
+
+/* CSS específico para iPhone SE (375px) e Samsung Galaxy S8+ (360px) - DEVE VIR DEPOIS das regras padrão */
+/* Samsung Galaxy S8+: 360px de largura */
+@media only screen and (width: 360px) {
+  .footer-celular-container {
+    line-height: 0 !important;
+    font-size: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .footer-celular-container > * {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+  }
+
+  .footer-celular-image {
+    height: 200px !important;
+    max-height: 200px !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+    object-position: bottom !important;
+  }
+}
+
+/* Regra específica para Galaxy Z Fold 5 e dispositivos similares - remove padding extra */
+@media only screen and (min-width: 880px) and (max-width: 1030px) {
+  .footer-celular-container {
+    line-height: 0 !important;
+    font-size: 0 !important;
+    overflow: hidden !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .footer-celular-container > * {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .footer-celular-image {
+    line-height: 0 !important;
+    font-size: 0 !important;
+    object-position: bottom !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    vertical-align: bottom !important;
+  }
+}
+
+/* iPhone SE: 375px de largura - usando viewport width específico */

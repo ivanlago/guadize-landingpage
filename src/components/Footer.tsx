@@ -3,8 +3,22 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function Footer() {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsDesktop(window.innerWidth >= 1025);
+    };
+
+    checkScreenSize();
+    window.addEventListener("resize", checkScreenSize);
+
+    return () => window.removeEventListener("resize", checkScreenSize);
+  }, []);
+
   return (
     <motion.section
       id="footer"
@@ -12,11 +26,17 @@ export default function Footer() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
-      className="w-full h-screen bg-[#0070E1] flex pl-4 lg:pl-[130px] relative overflow-visible mb-0 pb-0"
-      style={{
-        height: "100vh",
-        minHeight: "100vh",
-      }}
+      className={`w-full ${
+        isDesktop ? "" : "h-screen"
+      } bg-[#0070E1] flex pl-4 lg:pl-[130px] relative overflow-visible mb-0 pb-0`}
+      style={
+        isDesktop
+          ? {}
+          : {
+              height: "100vh",
+              minHeight: "100vh",
+            }
+      }
     >
       <div
         id="footer-content"

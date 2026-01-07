@@ -301,3 +301,51 @@ body {
 }
 
 /* iPhone SE: 375px de largura - usando viewport width específico */
+
+/* Remove margin e padding do Spline na Hero */
+.hero-spline-wrapper,
+.hero-spline-wrapper *,
+.hero-spline-wrapper > *,
+#hero > div[class*="absolute"] > *,
+#hero > div[class*="absolute"] canvas,
+#hero canvas {
+  margin: 0 !important;
+  padding: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Garante que o Spline seja visível na Hero */
+.hero-spline-container {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  position: absolute !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.hero-spline-container > div {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.hero-spline-container canvas {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}

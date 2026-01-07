@@ -144,7 +144,7 @@ export default function Hero() {
         href="https://api.whatsapp.com/send/?phone=5511936184301&text=Quero%20saber%20mais%20sobre%20monitoramento%20inteligente%20com%20o%20Guardize%21"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-sm md:text-base group mb-30 lg:mb-90"
+        className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-sm md:text-base group mb-30 lg:mb-85"
         style={{
           color: "#091213",
         }}
@@ -194,11 +194,6 @@ export default function Hero() {
           }}
         />
       </div>
-
-      {/* Spline - Mobile */}
-      {/* <div className="lg:hidden">
-        <Spline scene="https://prod.spline.design/m8hx55zx0jNeTzz9/scene.splinecode" />
-      </div> */}
     </motion.section>
   );
 }

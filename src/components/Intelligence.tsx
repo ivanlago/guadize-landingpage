@@ -131,8 +131,8 @@ export default function Intelligence() {
         ))}
       </div>
 
-      {/* Mobile Carousel */}
-      <div className="md:hidden">
+      {/* Mobile Carousel - Inclui iPad Air e iPad Mini */}
+      <div className="lg:hidden">
         {/* Div com gradiente antes do carousel */}
         <div
           className="w-full"

@@ -119,6 +119,13 @@ body {
     max-height: 400px !important;
     min-height: 400px !important;
   }
+
+  /* Oculta o Spline no iPad Pro */
+  .hero-spline-wrapper {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
 }
 
 /* Media query para tablets em geral (768px até 1024px) */

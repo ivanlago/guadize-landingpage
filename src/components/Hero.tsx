@@ -3,62 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import dynamic from "next/dynamic";
-import { useEffect, useRef } from "react";
-
-const Spline = dynamic(() => import("@splinetool/react-spline"), {
-  ssr: false,
-});
+import SplineCam from "./SplineCam";
 
 export default function Hero() {
-  const splineRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const applyStyles = () => {
-      if (splineRef.current) {
-        // Aplica margin e padding 0 a todos os elementos dentro do Spline
-        const allElements = splineRef.current.querySelectorAll("*");
-        allElements.forEach((el) => {
-          const htmlEl = el as HTMLElement;
-          htmlEl.style.setProperty("margin", "0", "important");
-          htmlEl.style.setProperty("padding", "0", "important");
-          htmlEl.style.setProperty("margin-top", "0", "important");
-          htmlEl.style.setProperty("margin-bottom", "0", "important");
-          htmlEl.style.setProperty("margin-left", "0", "important");
-          htmlEl.style.setProperty("margin-right", "0", "important");
-          htmlEl.style.setProperty("padding-top", "0", "important");
-          htmlEl.style.setProperty("padding-bottom", "0", "important");
-          htmlEl.style.setProperty("padding-left", "0", "important");
-          htmlEl.style.setProperty("padding-right", "0", "important");
-        });
-      }
-    };
-
-    // Aplica imediatamente
-    applyStyles();
-
-    // Aplica novamente após um delay para garantir que o Spline renderizou
-    const timeout = setTimeout(applyStyles, 100);
-    const timeout2 = setTimeout(applyStyles, 500);
-    const timeout3 = setTimeout(applyStyles, 1000);
-
-    // Usa MutationObserver para aplicar quando novos elementos forem adicionados
-    const observer = new MutationObserver(applyStyles);
-    if (splineRef.current) {
-      observer.observe(splineRef.current, {
-        childList: true,
-        subtree: true,
-      });
-    }
-
-    return () => {
-      clearTimeout(timeout);
-      clearTimeout(timeout2);
-      clearTimeout(timeout3);
-      observer.disconnect();
-    };
-  }, []);
-
   return (
     <motion.section
       id="hero"
@@ -163,37 +110,9 @@ export default function Hero() {
         </span>
       </a>
 
-      {/* Spline - Posicionado na parte inferior direita - Apenas desktop */}
-      <div
-        ref={splineRef}
-        className="hidden lg:block absolute right-[-600px] z-10 p-0 m-0 hero-spline-wrapper"
-        style={{
-          pointerEvents: "auto",
-          opacity: 1,
-          visibility: "visible",
-          width: "auto",
-          height: "auto",
-          // maxWidth: "800px",
-          // maxHeight: "1200px",
-          top: "80px",
-          transform: "translateY(0)",
-          padding: "0",
-          margin: "0",
-          overflow: "hidden",
-        }}
-      >
-        <Spline
-          scene="https://prod.spline.design/m8hx55zx0jNeTzz9/scene.splinecode"
-          style={{
-            width: "1400px",
-            height: "1400px",
-            margin: "0",
-            padding: "0",
-            // display: "block",
-            // backgroundColor: "red",
-          }}
-        />
-      </div>
+      {/* Spline Camera - Posicionado na parte inferior direita - Apenas desktop */}
+      {/* <SplineCamera /> */}
+      <SplineCam />
     </motion.section>
   );
 }

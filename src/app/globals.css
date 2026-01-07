@@ -320,6 +320,18 @@ body {
   pointer-events: auto !important;
 }
 
+/* Desabilita pointer-events no SplineCam para permitir interação com links */
+.spline-cam-no-interaction,
+.spline-cam-no-interaction *,
+.spline-cam-no-interaction canvas {
+  pointer-events: none !important;
+}
+
+/* Ajusta a posição de scroll para o link INTELIGÊNCIA parar 50px acima */
+#inteligencia {
+  scroll-margin-top: 120px;
+}
+
 /* Garante que o cursor seja mantido visível sobre o Spline no HeroCopy */
 main > div,
 main > div *,

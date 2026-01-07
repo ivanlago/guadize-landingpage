@@ -9,9 +9,9 @@ const Spline = dynamic(() => import("@splinetool/react-spline"), {
 export default function SplineCam() {
   return (
     <div
-      className="hidden lg:block absolute right-[-1300px] z-10 p-0 m-0 hero-spline-wrapper"
+      className="hidden lg:block absolute right-[-1300px] z-0 p-0 m-0 hero-spline-wrapper spline-cam-no-interaction"
       style={{
-        pointerEvents: "auto",
+        pointerEvents: "none",
         opacity: 1,
         visibility: "visible",
         width: "auto",

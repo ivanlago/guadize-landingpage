@@ -74,7 +74,6 @@ export default function Hero() {
 
       {/* Texto */}
       <motion.p
-        id="inteligencia"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.4 }}
@@ -91,9 +90,11 @@ export default function Hero() {
         href="https://api.whatsapp.com/send/?phone=5511936184301&text=Quero%20saber%20mais%20sobre%20monitoramento%20inteligente%20com%20o%20Guardize%21"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-sm md:text-base group mb-30 lg:mb-85"
+        className="flex items-center gap-2 font-instrument-sans cursor-pointer transition-all duration-300 text-sm md:text-base group mb-30 lg:mb-85 relative z-20"
         style={{
           color: "#091213",
+          position: "relative",
+          zIndex: 20,
         }}
       >
         <span className="transition-transform duration-300 group-hover:scale-105 inline-block">

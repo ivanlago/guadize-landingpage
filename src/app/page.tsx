@@ -4,11 +4,12 @@ import About from "@/components/About";
 import Subscription from "@/components/Subscription";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HeaderCopy from "@/components/Header-copy";
 
 export default function Home() {
   return (
     <main>
-      <Header />
+      <HeaderCopy />
       <Hero />
       <Intelligence />
       <About />

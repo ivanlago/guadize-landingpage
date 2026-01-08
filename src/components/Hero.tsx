@@ -1,11 +1,50 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import SplineCam from "./SplineCam";
 
 export default function Hero() {
+  const logo1Ref = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    // Logo1 no Hero está a 280px do topo (mt-58)
+    // Logo2 no Header está fixo a 77.5px do topo (centro do nav)
+    // Quando scroll = 280 - 77.5 = 202.5px, os logos se alinham
+    const initialLogoTop = 280; // Posição inicial do logo1 no Hero
+    const navCenter = 77.5; // Centro do nav (40px + 75px/2)
+    const scrollThreshold = initialLogoTop - navCenter; // 202.5px
+
+    const updateLogoVisibility = () => {
+      // Só atualiza no desktop
+      if (window.innerWidth < 1024) {
+        if (logo1Ref.current) logo1Ref.current.style.opacity = "1";
+        return;
+      }
+
+      const scrollY = window.scrollY;
+      const shouldAlign = scrollY >= scrollThreshold;
+
+      // Logo1 começa visível, fica invisível quando alinhado
+      if (logo1Ref.current) {
+        logo1Ref.current.style.opacity = shouldAlign ? "0" : "1";
+      }
+    };
+
+    window.addEventListener("scroll", updateLogoVisibility, { passive: true });
+    window.addEventListener("resize", updateLogoVisibility, { passive: true });
+
+    // Inicializa - logo1 começa visível
+    if (logo1Ref.current) logo1Ref.current.style.opacity = "1";
+    updateLogoVisibility();
+
+    return () => {
+      window.removeEventListener("scroll", updateLogoVisibility);
+      window.removeEventListener("resize", updateLogoVisibility);
+    };
+  }, []);
   return (
     <motion.section
       id="hero"
@@ -33,12 +72,32 @@ export default function Hero() {
         />
       </Link>
 
+      <Link
+        href="/"
+        className="hidden lg:block absolute left-[130px] mt-58 cursor-pointer pointer-events-auto hover:opacity-80 transition-opacity"
+      >
+        <span
+          ref={logo1Ref}
+          className="relative block w-[85px] h-[93px] transition-opacity duration-300"
+          style={{ opacity: 1 }}
+        >
+          <Image
+            src="/logo1.svg"
+            alt="Guardize Logo"
+            fill
+            sizes="(min-width: 1024px) 85px, 70px"
+            priority
+            style={{ objectFit: "contain" }}
+          />
+        </span>
+      </Link>
+
       {/* Título 1 */}
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.1 }}
-        className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight lg:mt-88"
+        className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight lg:mt-85"
         style={{
           color: "#091213",
         }}

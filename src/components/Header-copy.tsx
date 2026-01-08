@@ -112,12 +112,12 @@ export default function HeaderCopy() {
           }}
         >
           {/* Menu Desktop - Visível apenas em telas maiores */}
-          <div className="hidden lg:flex header-desktop-menu items-center gap-12">
+          <div className="hidden lg:flex header-desktop-menu items-center gap-22">
             {menuLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="font-termina font-normal text-black transition-all duration-300 relative group"
+                className="font-termina font-normal text-sm text-black transition-all duration-300 relative group"
               >
                 <span className="relative inline-block group-hover:text-[#0070E1] transition-all duration-300">
                   {link.label}

@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [logoTop, setLogoTop] = useState(200);
+  const [logoTop, setLogoTop] = useState(280);
   const [hasScrolled, setHasScrolled] = useState(false);
 
   const toggleMenu = () => {
@@ -19,17 +19,17 @@ export default function Header() {
       const navHeight = 75; // Altura da Nav em desktop
       const headerTop = 40; // Posição fixa do Header
       const navCenter = headerTop + navHeight / 2; // Centro vertical da Nav (77.5px)
-      const initialLogoTop = 200; // Posição inicial da logo
+      const initialLogoTop = 280; // Posição inicial da logo (200px + 80px)
 
       // Detecta movimento de scroll para trocar a imagem da logo
-      if (scrollY > initialLogoTop) {
+      if (scrollY > initialLogoTop - navCenter) {
         setHasScrolled(true);
       } else {
         setHasScrolled(false);
       }
 
       // Calcula a nova posição da logo
-      // Ela começa em 200px e sobe conforme o scroll (200 - scrollY)
+      // Ela começa em 280px e sobe conforme o scroll (280 - scrollY)
       // Mas não pode subir além do centro da nav (navCenter)
       const newTop = Math.max(navCenter, initialLogoTop - scrollY);
       setLogoTop(newTop);

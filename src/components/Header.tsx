@@ -1,44 +1,70 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [logoTop, setLogoTop] = useState(280);
-  const [hasScrolled, setHasScrolled] = useState(false);
+  const logoLinkRef = useRef<HTMLAnchorElement | null>(null);
+  const logo1LayerRef = useRef<HTMLSpanElement | null>(null);
+  const logo2LayerRef = useRef<HTMLSpanElement | null>(null);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
   useEffect(() => {
-    const handleScroll = () => {
+    const headerTop = 40; // Header fixo
+    const navHeightDesktop = 75;
+    const navCenterDesktop = headerTop + navHeightDesktop / 2; // 77.5px
+    const initialLogoTop = 280; // (200 + 80)
+    const travel = initialLogoTop - navCenterDesktop; // distância de movimento até "encaixar" na nav
+
+    const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
+    const updateLogo = () => {
+      const linkEl = logoLinkRef.current;
+      if (!linkEl) return;
+
+      // Só atualiza no desktop (a logo desktop fica hidden no mobile/iPad pro)
+      if (window.innerWidth < 1024) return;
+
       const scrollY = window.scrollY;
-      const navHeight = 75; // Altura da Nav em desktop
-      const headerTop = 40; // Posição fixa do Header
-      const navCenter = headerTop + navHeight / 2; // Centro vertical da Nav (77.5px)
-      const initialLogoTop = 280; // Posição inicial da logo (200px + 80px)
+      const desiredY = Math.max(navCenterDesktop, initialLogoTop - scrollY);
 
-      // Detecta movimento de scroll para trocar a imagem da logo
-      if (scrollY > initialLogoTop - navCenter) {
-        setHasScrolled(true);
-      } else {
-        setHasScrolled(false);
-      }
+      // Atualiza posição via transform de forma síncrona (1:1 com scroll, sem delay)
+      linkEl.style.transform = `translate3d(0, ${desiredY}px, 0) translateY(-50%)`;
 
-      // Calcula a nova posição da logo
-      // Ela começa em 280px e sobe conforme o scroll (280 - scrollY)
-      // Mas não pode subir além do centro da nav (navCenter)
-      const newTop = Math.max(navCenter, initialLogoTop - scrollY);
-      setLogoTop(newTop);
+      // 0 -> 1 conforme aproxima/encaixa na nav
+      const rawProgress =
+        travel === 0 ? 1 : (initialLogoTop - desiredY) / travel;
+      const progress = clamp01(rawProgress);
+
+      // Crossfade das duas imagens (evita hitch de troca de src)
+      if (logo1LayerRef.current)
+        logo1LayerRef.current.style.opacity = `${1 - progress}`;
+      if (logo2LayerRef.current)
+        logo2LayerRef.current.style.opacity = `${progress}`;
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); // Chama uma vez para definir o valor inicial
+    window.addEventListener("scroll", updateLogo, { passive: true });
+    window.addEventListener("resize", updateLogo, { passive: true });
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    // Inicializa posições sem "pulo"
+    if (logoLinkRef.current) {
+      logoLinkRef.current.style.top = "0px";
+      logoLinkRef.current.style.transform = `translate3d(0, ${initialLogoTop}px, 0) translateY(-50%)`;
+    }
+    if (logo1LayerRef.current) logo1LayerRef.current.style.opacity = "1";
+    if (logo2LayerRef.current) logo2LayerRef.current.style.opacity = "0";
+
+    updateLogo();
+
+    return () => {
+      window.removeEventListener("scroll", updateLogo);
+      window.removeEventListener("resize", updateLogo);
+    };
   }, []);
 
   const menuLinks = [
@@ -57,21 +83,41 @@ export default function Header() {
       >
         <Link
           href="/"
-          className="hidden lg:block header-desktop-logo absolute left-4 lg:left-[130px] cursor-pointer pointer-events-auto"
-          style={{
-            top: `${logoTop}px`,
-            transform: "translateY(-50%)",
-            transition: "top 0.1s linear", // Suaviza levemente o movimento se houver jank, mas pode ser removido para precisão total
-          }}
+          ref={logoLinkRef}
+          className="hidden lg:block header-desktop-logo absolute left-4 lg:left-[130px] cursor-pointer pointer-events-auto hover:opacity-80 transition-opacity"
+          style={{ top: 0 }}
         >
-          <Image
-            src={!hasScrolled ? "/logo1.svg" : "/logo2.png"}
-            alt="Guardize Logo"
-            width={85}
-            height={93}
-            priority
-            className="w-[70.4px] h-auto lg:w-[85px] hover:opacity-80 transition-opacity"
-          />
+          <span className="relative block w-[70.4px] h-[77px] lg:w-[85px] lg:h-[93px]">
+            <span
+              ref={logo1LayerRef}
+              className="absolute inset-0"
+              style={{ opacity: 1 }}
+            >
+              <Image
+                src="/logo1.svg"
+                alt="Guardize Logo"
+                fill
+                sizes="(min-width: 1024px) 85px, 70px"
+                priority
+                style={{ objectFit: "contain" }}
+              />
+            </span>
+            <span
+              ref={logo2LayerRef}
+              className="absolute inset-0"
+              style={{ opacity: 0 }}
+              aria-hidden="true"
+            >
+              <Image
+                src="/logo2.png"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 85px, 70px"
+                priority
+                style={{ objectFit: "contain" }}
+              />
+            </span>
+          </span>
         </Link>
       </div>
 

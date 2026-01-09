@@ -74,7 +74,7 @@ export default function Hero() {
 
       <Link
         href="/"
-        className="hidden lg:block absolute left-[130px] mt-58 cursor-pointer pointer-events-auto hover:opacity-80 transition-opacity"
+        className="hidden lg:block absolute left-[130px] mt-58 cursor-pointer pointer-events-auto hover:opacity-80 transition-opacity z-10"
       >
         <span
           ref={logo1Ref}
@@ -97,7 +97,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.1 }}
-        className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight lg:mt-85"
+        className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight lg:mt-85 relative z-10"
         style={{
           color: "#091213",
         }}
@@ -110,7 +110,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
-        className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight"
+        className="font-termina font-bold text-left text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight relative z-10"
         style={{
           color: "#091213",
         }}
@@ -136,7 +136,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.4 }}
-        className="font-inter text-left text-base sm:text-lg md:text-xl lg:text-2xl mb-6"
+        className="font-inter text-left text-base sm:text-lg md:text-xl lg:text-2xl mb-6 relative z-10"
         style={{
           color: "#737373",
         }}

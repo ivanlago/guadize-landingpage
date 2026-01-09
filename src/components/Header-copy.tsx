@@ -101,7 +101,7 @@ export default function HeaderCopy() {
         style={{ top: "40px" }}
       >
         <nav
-          className="flex items-center justify-center gap-12 relative lg:px-[60px] lg:py-7 p-0 w-[72px] lg:w-[839px] h-[72px] lg:h-[75px] header-nav"
+          className="flex items-center justify-center gap-12 relative lg:px-[38px] lg:py-7 p-0 w-[72px] lg:w-[839px] h-[72px] lg:h-[75px] header-nav"
           style={{
             borderRadius: "50px",
             border: "1px solid rgba(255, 255, 255, 0.18)",
@@ -112,7 +112,7 @@ export default function HeaderCopy() {
           }}
         >
           {/* Menu Desktop - Visível apenas em telas maiores */}
-          <div className="hidden lg:flex header-desktop-menu items-center gap-22">
+          <div className="hidden lg:flex header-desktop-menu items-center gap-25">
             {menuLinks.map((link) => (
               <Link
                 key={link.href}

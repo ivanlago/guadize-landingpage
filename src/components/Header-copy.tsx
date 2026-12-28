@@ -6,8 +6,6 @@ import Image from "next/image";
 
 export default function HeaderCopy() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isAligned, setIsAligned] = useState(false);
-  const logoLinkRef = useRef<HTMLAnchorElement | null>(null);
   const logo2Ref = useRef<HTMLSpanElement | null>(null);
 
   const toggleMenu = () => {
@@ -15,46 +13,33 @@ export default function HeaderCopy() {
   };
 
   useEffect(() => {
-    // Logo1 no Hero está a 280px do topo (mt-58)
-    // Logo2 no Header está fixo a 77.5px do topo (centro do nav)
-    // Quando scroll = 280 - 77.5 = 202.5px, os logos se alinham
-    const initialLogoTop = 280; // Posição inicial do logo1 no Hero
-    const navCenter = 77.5; // Centro do nav (40px + 75px/2)
-    const scrollThreshold = initialLogoTop - navCenter; // 202.5px
+    const heroLogo = document.querySelector<HTMLElement>(
+      "#hero .hero-desktop-logo span",
+    );
+    const headerLogo = logo2Ref.current;
+    if (!heroLogo || !headerLogo) return;
 
     const updateLogoVisibility = () => {
-      // Só atualiza no desktop
-      if (window.innerWidth < 1024) {
-        if (logo2Ref.current) logo2Ref.current.style.opacity = "0";
-        setIsAligned(false);
-        return;
-      }
+      const heroBounds = heroLogo.getBoundingClientRect();
+      const headerBounds = headerLogo.getBoundingClientRect();
+      const shouldAlign =
+        heroBounds.height > 0 &&
+        heroBounds.top + heroBounds.height / 2 <=
+          headerBounds.top + headerBounds.height / 2;
 
-      const scrollY = window.scrollY;
-      const shouldAlign = scrollY >= scrollThreshold;
-
-      // Logo2 começa invisível, fica visível quando alinhado
-      if (logo2Ref.current) {
-        logo2Ref.current.style.opacity = shouldAlign ? "1" : "0";
-      }
-
-      if (shouldAlign !== isAligned) {
-        setIsAligned(shouldAlign);
-      }
+      heroLogo.style.opacity = shouldAlign ? "0" : "1";
+      headerLogo.style.opacity = shouldAlign ? "1" : "0";
     };
 
     window.addEventListener("scroll", updateLogoVisibility, { passive: true });
-    window.addEventListener("resize", updateLogoVisibility, { passive: true });
-
-    // Inicializa - logo2 começa invisível
-    if (logo2Ref.current) logo2Ref.current.style.opacity = "0";
+    window.addEventListener("resize", updateLogoVisibility);
     updateLogoVisibility();
 
     return () => {
       window.removeEventListener("scroll", updateLogoVisibility);
       window.removeEventListener("resize", updateLogoVisibility);
     };
-  }, [isAligned]);
+  }, []);
 
   const menuLinks = [
     { href: "#inteligencia", label: "INTELIGÊNCIA" },
@@ -72,8 +57,7 @@ export default function HeaderCopy() {
       >
         <Link
           href="/"
-          ref={logoLinkRef}
-          className="hidden lg:block header-desktop-logo absolute left-[130px] cursor-pointer pointer-events-auto hover:opacity-80 transition-opacity"
+          className="hidden lg:block header-desktop-logo absolute left-[var(--hero-inline-space)] cursor-pointer pointer-events-auto hover:opacity-80 transition-opacity"
           style={{
             top: "77.5px",
             transform: "translateY(-50%)",
@@ -101,7 +85,7 @@ export default function HeaderCopy() {
         style={{ top: "40px" }}
       >
         <nav
-          className="flex items-center justify-center gap-12 relative lg:px-[38px] lg:py-7 p-0 w-[72px] lg:w-[839px] h-[72px] lg:h-[75px] header-nav"
+          className="flex items-center justify-center gap-12 relative lg:px-[38px] lg:py-7 p-0 w-[72px] lg:w-[min(839px,calc(100vw-2*(var(--hero-inline-space)+97px)))] h-[72px] lg:h-[75px] header-nav"
           style={{
             borderRadius: "50px",
             border: "1px solid rgba(255, 255, 255, 0.18)",
@@ -112,7 +96,7 @@ export default function HeaderCopy() {
           }}
         >
           {/* Menu Desktop - Visível apenas em telas maiores */}
-          <div className="hidden lg:flex header-desktop-menu items-center gap-25">
+          <div className="hidden lg:flex header-desktop-menu items-center gap-[clamp(2rem,calc(16vw-8rem),6.25rem)]">
             {menuLinks.map((link) => (
               <Link
                 key={link.href}

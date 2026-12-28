@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --hero-inline-space: clamp(1rem, 9vw, 130px);
 }
 
 @theme inline {
@@ -34,6 +35,106 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), sans-serif;
+}
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(2rem, 16svh, 8.25rem) 1rem max(1rem, env(safe-area-inset-bottom));
+}
+
+.hero-mobile-logo {
+  width: clamp(3rem, 14svh, 4.4rem);
+  margin-bottom: clamp(0.75rem, 3svh, 2rem);
+}
+
+.hero-desktop-logo,
+.hero-spline-wrapper {
+  display: none;
+}
+
+.hero-title {
+  font-size: clamp(1.5rem, min(7.7vw, 8svh), 3rem);
+  overflow-wrap: anywhere;
+}
+
+.hero-description {
+  margin-block: clamp(0.5rem, 2.5svh, 1.5rem) clamp(0.25rem, 1.5svh, 1rem);
+}
+
+@media (min-width: 1025px) {
+  .hero {
+    --hero-top: clamp(7.5rem, calc(55svh - 18rem), 14.5rem);
+    --hero-title-size: clamp(1.5rem, min(4.8vw, calc(12svh - 1.25rem)), 5.25rem);
+    padding: var(--hero-top) var(--hero-inline-space) clamp(1rem, 4svh, 2.5rem);
+  }
+
+  .hero-mobile-logo {
+    display: none;
+  }
+
+  .hero-desktop-logo {
+    display: block;
+    width: clamp(2.5rem, calc(18svh - 1.75rem), 85px);
+    margin-bottom: clamp(0.5rem, 1.75svh, 1rem);
+  }
+
+  .hero-title {
+    font-size: var(--hero-title-size);
+    line-height: 1.15;
+  }
+
+  .hero-description {
+    font-size: clamp(1.125rem, 4.1svh, 1.875rem);
+  }
+
+  .hero-spline-wrapper {
+    --hero-camera-scale: 2.38;
+    --hero-camera-drop: clamp(0px, calc(48svh - 13rem), 5.5rem);
+    --hero-camera-growth: calc(var(--hero-camera-scale) - 2.02);
+    --hero-camera-size: calc(var(--hero-camera-scale) * 100%);
+    --hero-camera-top: calc(-48% - var(--hero-camera-growth) * 46% + var(--hero-camera-drop));
+    --hero-camera-left: calc(-40.5% - var(--hero-camera-growth) * 44%);
+    /* A linha mais longa do título ocupa cerca de 11,5 vezes o tamanho da fonte. */
+    --hero-camera-shift: clamp(
+      0px,
+      calc(65vw - var(--hero-inline-space) - 11.5 * var(--hero-title-size) - 2rem),
+      3.5rem
+    );
+    --hero-camera-clearance: clamp(0.375rem, calc(3vw - 1.5rem), 1rem);
+    display: block;
+    inset-block: max(7.25rem, calc(var(--hero-top) - 4.5rem)) 0;
+    inset-inline-end: calc(max(-8%, -8rem) + var(--hero-camera-shift) - var(--hero-camera-clearance));
+    width: min(37%, 52rem);
+  }
+}
+
+@media (min-width: 1025px) and (min-height: 580px) and (min-aspect-ratio: 2/1) {
+  .hero-spline-wrapper {
+    --hero-camera-scale: 2.5;
+    --hero-camera-drop: clamp(1.5rem, calc(36svh - 11.75rem), 4rem);
+  }
+}
+
+@media (min-width: 1025px) and (max-height: 540px) {
+  .hero-spline-wrapper {
+    --hero-camera-scale: 2.1;
+    --hero-camera-drop: clamp(0px, calc(16svh - 3.5rem), 1.5rem);
+  }
+}
+
+@media (max-height: 440px) {
+  .hero {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .hero-mobile-logo {
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title {
+    line-height: 1.1;
+  }
 }
 
 /* Garante que o Footer tenha altura de 100vh no Safari */
@@ -93,11 +194,6 @@ body {
     display: flex !important;
   }
 
-  /* Força a logo da Hero a ficar visível no iPad Pro */
-  .hero-mobile-logo {
-    display: block !important;
-  }
-
   /* Ajusta a altura do Footer2 no iPad Pro para garantir visibilidade */
   #footer {
     height: 500px !important;
@@ -118,21 +214,6 @@ body {
     height: 400px !important;
     max-height: 400px !important;
     min-height: 400px !important;
-  }
-
-  /* Oculta o Spline no iPad Pro */
-  .hero-spline-wrapper {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-  }
-}
-
-/* Media query para tablets em geral (768px até 1024px) */
-@media only screen and (min-width: 768px) and (max-width: 1024px) {
-  /* Garante que a logo da Hero seja visível em tablets */
-  .hero-mobile-logo {
-    display: block !important;
   }
 }
 
@@ -309,24 +390,6 @@ body {
 
 /* iPhone SE: 375px de largura - usando viewport width específico */
 
-/* Garante que o cursor seja mantido visível sobre o SplineCamera */
-.hero-spline-wrapper,
-.hero-spline-wrapper *,
-.hero-spline-wrapper canvas,
-#hero .hero-spline-wrapper,
-#hero .hero-spline-wrapper *,
-#hero .hero-spline-wrapper canvas {
-  cursor: default !important;
-  pointer-events: auto !important;
-}
-
-/* Desabilita pointer-events no SplineCam para permitir interação com links */
-.spline-cam-no-interaction,
-.spline-cam-no-interaction *,
-.spline-cam-no-interaction canvas {
-  pointer-events: none !important;
-}
-
 /* Ajusta a posição de scroll para o link INTELIGÊNCIA parar 50px acima */
 #inteligencia {
   scroll-margin-top: 120px;
@@ -335,10 +398,14 @@ body {
 /* Garante que o cursor seja mantido visível sobre o Spline no HeroCopy */
 main > div,
 main > div *,
-main > div canvas,
-main canvas {
+main > div canvas {
   cursor: default !important;
   pointer-events: auto !important;
+}
+
+.hero-spline-wrapper,
+.hero-spline-wrapper canvas {
+  pointer-events: none;
 }
 
 .splineContainer {

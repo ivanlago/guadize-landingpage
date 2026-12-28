@@ -1,102 +1,90 @@
 "use client";
 
-import { useEffect } from "react";
+import type { Application } from "@splinetool/runtime";
 import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 
 const Spline = dynamic(() => import("@splinetool/react-spline"), {
   ssr: false,
 });
 
 export default function SplineCam() {
+  const [app, setApp] = useState<Application | null>(null);
+
   useEffect(() => {
-    const handleWheel = (e: WheelEvent) => {
-      // Previne que o Spline processe o evento
-      e.stopImmediatePropagation();
-      
-      // Aplica scroll diretamente
-      window.scrollBy({
-        top: e.deltaY,
-        left: e.deltaX || 0,
-        behavior: "auto",
-      });
-      
-      // Previne comportamento padrão apenas no canvas
-      e.preventDefault();
+    if (!app) return;
+
+    const { canvas } = app;
+    const frame = canvas.parentElement;
+    const hero = canvas.closest("#hero");
+    if (!frame || !hero) return;
+
+    app.setGlobalEvents(false);
+
+    let pointerInHero = false;
+
+    const leaveHero = () => {
+      if (!pointerInHero) return;
+      pointerInHero = false;
+      canvas.dispatchEvent(new PointerEvent("pointerleave"));
     };
 
-    const splineEl = document.getElementById("spline-container");
-    
-    // Função para configurar quando o canvas estiver disponível
-    const setupListeners = () => {
-      const canvas = splineEl?.querySelector("canvas");
-      
-      if (canvas) {
-        canvas.addEventListener("wheel", handleWheel, { passive: false, capture: true });
+    const followPointer = (event: PointerEvent) => {
+      if (event.target === canvas || event.pointerType !== "mouse") return;
+
+      const { left, right, top, bottom } = hero.getBoundingClientRect();
+      const { clientX, clientY } = event;
+      if (
+        !frame.clientWidth ||
+        clientX < left ||
+        clientX >= right ||
+        clientY < top ||
+        clientY >= bottom
+      ) {
+        leaveHero();
+        return;
       }
-      
-      // Também no container como fallback
-      if (splineEl) {
-        splineEl.addEventListener("wheel", handleWheel, { passive: false, capture: true });
+
+      const pointer = { clientX, clientY, pointerType: event.pointerType };
+      if (!pointerInHero) {
+        pointerInHero = true;
+        canvas.dispatchEvent(new PointerEvent("pointerenter", pointer));
       }
+      canvas.dispatchEvent(new PointerEvent("pointermove", pointer));
     };
 
-    // Tenta configurar imediatamente
-    setupListeners();
+    const leaveWindow = (event: PointerEvent) => {
+      if (!event.relatedTarget) leaveHero();
+    };
 
-    // Observa mudanças no DOM para quando o canvas carregar
-    const observer = new MutationObserver(() => {
-      setupListeners();
+    // O menu fixo é irmão da Hero, por isso a escuta ocorre na janela.
+    window.addEventListener("pointermove", followPointer, {
+      capture: true,
+      passive: true,
     });
-
-    if (splineEl) {
-      observer.observe(splineEl, {
-        childList: true,
-        subtree: true,
-      });
-    }
-
-    // Tenta após delays para garantir que o Spline carregou
-    const timeouts = [
-      setTimeout(setupListeners, 500),
-      setTimeout(setupListeners, 1500),
-    ];
+    window.addEventListener("pointerout", leaveWindow);
+    window.addEventListener("blur", leaveHero);
 
     return () => {
-      observer.disconnect();
-      timeouts.forEach(clearTimeout);
-      
-      const canvas = splineEl?.querySelector("canvas");
-      canvas?.removeEventListener("wheel", handleWheel, true);
-      splineEl?.removeEventListener("wheel", handleWheel, true);
+      window.removeEventListener("pointermove", followPointer, true);
+      window.removeEventListener("pointerout", leaveWindow);
+      window.removeEventListener("blur", leaveHero);
     };
-  }, []);
+  }, [app]);
 
   return (
-    <section
-      id="spline-container"
-      className="hidden lg:block absolute right-[-1350px] z-0 p-0 m-0 hero-spline-wrapper spline-cam-no-interaction"
-      style={{
-        pointerEvents: "none",
-        opacity: 1,
-        visibility: "visible",
-        width: "auto",
-        height: "auto",
-        top: "160px",
-        transform: "scale(1.0) translateY(0)",
-        transformOrigin: "top right",
-        padding: "0",
-        margin: "0",
-        overflow: "hidden",
-        cursor: "default",
-      }}
-    >
+    <div className="absolute z-0 hero-spline-wrapper" aria-hidden="true">
       <Spline
-        scene="scene.splinecode"
+        scene="/scene.splinecode"
         wasmPath="/"
+        onLoad={setApp}
         style={{
-          cursor: "default",
+          position: "absolute",
+          inset: "var(--hero-camera-top) auto auto var(--hero-camera-left)",
+          width: "var(--hero-camera-size)",
+          height: "var(--hero-camera-size)",
         }}
       />
-    </section>
+    </div>
   );
 }
